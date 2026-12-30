@@ -1,0 +1,5384 @@
+{
+  "split": "test",
+  "date": "2026-12-30",
+  "answerable": 48,
+  "chunks": 103,
+  "settings": {
+    "candidates": 30,
+    "rrf_k": 60,
+    "rerank_depth": 20,
+    "top_k": 5,
+    "min_rerank_score": -8.0,
+    "min_similarity": 0.58
+  },
+  "pipelines": {
+    "BM25 only": {
+      "recall@1": 0.5417,
+      "recall@3": 0.7708,
+      "recall@5": 0.8229,
+      "mrr": 0.7047,
+      "ndcg@5": 0.7217,
+      "mrr_interval": [
+        0.5965,
+        0.8168
+      ],
+      "mrr_by_type": {
+        "code": 0.8194,
+        "keyword": 0.9583,
+        "paraphrase": 0.4051,
+        "multi": 0.8667
+      },
+      "latency_p50_ms": 0.0,
+      "latency_p95_ms": 0.0,
+      "rows": [
+        {
+          "id": "t01",
+          "type": "code",
+          "question": "What does E04 mean on the ES-700?",
+          "expected": [
+            "es-700-espresso#error-codes"
+          ],
+          "top_5": [
+            "es-700-espresso#specifications",
+            "es-700-espresso#error-codes",
+            "es-700-espresso#steaming-milk",
+            "es-700-espresso#first-use",
+            "es-700-espresso#making-espresso"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t02",
+          "type": "code",
+          "question": "What does E04 mean on the ES-900?",
+          "expected": [
+            "es-900-espresso#error-codes"
+          ],
+          "top_5": [
+            "es-900-espresso#backflushing-and-descaling",
+            "es-900-espresso#specifications",
+            "es-900-espresso#error-codes",
+            "es-900-espresso#steaming-milk",
+            "es-900-espresso#making-espresso"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t03",
+          "type": "code",
+          "question": "RV-15 error E04",
+          "expected": [
+            "rv-15-robot-vacuum#error-codes"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#error-codes",
+            "rv-15-robot-vacuum#specifications",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "rv-15-robot-vacuum#maintenance"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t04",
+          "type": "code",
+          "question": "KT-450 E04 what now",
+          "expected": [
+            "kt-450-kettle#error-codes"
+          ],
+          "top_5": [
+            "kt-450-kettle#specifications",
+            "kt-450-kettle#error-codes",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "kt-450-kettle#keep-warm-mode",
+            "kt-450-kettle#setting-a-temperature"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t05",
+          "type": "code",
+          "question": "AF-550 displays E06",
+          "expected": [
+            "af-550-air-fryer#error-codes"
+          ],
+          "top_5": [
+            "af-550-air-fryer#error-codes",
+            "af-550-air-fryer#specifications",
+            "af-550-air-fryer#white-smoke",
+            "af-550-air-fryer#cleaning-the-basket",
+            "af-550-air-fryer#cooking-times"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t06",
+          "type": "code",
+          "question": "Which products does KF-21 fit?",
+          "expected": [
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products"
+          ],
+          "top_5": [
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "kt-210-kettle#removing-limescale",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "es-900-espresso#specifications",
+            "international-orders#plugs-and-voltage"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t07",
+          "type": "code",
+          "question": "How much does an HF-200 cost?",
+          "expected": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "ap-200-air-purifier#replacing-the-filter",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "ap-200-air-purifier#specifications",
+            "fernhill-plus#price-and-benefits",
+            "repairs-and-spare-parts#out-of-warranty-repairs"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t08",
+          "type": "code",
+          "question": "RR-15 price",
+          "expected": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "rv-15-robot-vacuum#maintenance",
+            "orders-and-payments#price-matching",
+            "fernhill-plus#price-and-benefits",
+            "returns-and-refunds#exchanges"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t09",
+          "type": "code",
+          "question": "When should I replace the RB-15?",
+          "expected": [
+            "rv-15-robot-vacuum#maintenance"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#maintenance",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "sm-80-stand-mixer#beater-touches-the-bowl",
+            "returns-and-refunds#condition-of-returned-items",
+            "warranty#what-the-warranty-covers"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t10",
+          "type": "code",
+          "question": "My kettle display says CAL",
+          "expected": [
+            "kt-450-kettle#descaling"
+          ],
+          "top_5": [
+            "kt-450-kettle#descaling",
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "kt-450-kettle#keep-warm-mode",
+            "kt-450-kettle#specifications",
+            "kt-210-kettle#boiling-water"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t11",
+          "type": "code",
+          "question": "BS-60 what is it for",
+          "expected": [
+            "bl-600-blender#cleaning",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products"
+          ],
+          "top_5": [
+            "bl-600-blender#cleaning",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "orders-and-payments#changing-or-cancelling-an-order",
+            "kt-450-kettle#keep-warm-mode",
+            "international-orders#plugs-and-voltage"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t12",
+          "type": "code",
+          "question": "Portafilter size on ES-700",
+          "expected": [
+            "es-700-espresso#specifications"
+          ],
+          "top_5": [
+            "es-700-espresso#specifications",
+            "es-700-espresso#steaming-milk",
+            "es-700-espresso#first-use",
+            "es-700-espresso#making-espresso",
+            "es-700-espresso#error-codes"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t13",
+          "type": "keyword",
+          "question": "How much is Express delivery?",
+          "expected": [
+            "shipping#delivery-options-and-prices"
+          ],
+          "top_5": [
+            "fernhill-plus#price-and-benefits",
+            "shipping#delivery-options-and-prices",
+            "orders-and-payments#payment-methods",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "shipping#splitting-an-order"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t14",
+          "type": "keyword",
+          "question": "What is the cut-off time for same-day packing?",
+          "expected": [
+            "shipping#order-cut-off-times"
+          ],
+          "top_5": [
+            "shipping#order-cut-off-times",
+            "fernhill-plus#renewal-and-cancellation",
+            "es-900-espresso#steaming-milk",
+            "bl-600-blender#motor-stops-while-blending",
+            "kt-210-kettle#kettle-turns-off-before-boiling"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t15",
+          "type": "keyword",
+          "question": "Can I pay by bank transfer?",
+          "expected": [
+            "orders-and-payments#payment-methods"
+          ],
+          "top_5": [
+            "orders-and-payments#payment-methods",
+            "shipping#splitting-an-order",
+            "international-orders#international-returns",
+            "international-orders#customs-and-import-taxes",
+            "warranty#making-a-warranty-claim"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t16",
+          "type": "keyword",
+          "question": "Can I use two discount codes on one order?",
+          "expected": [
+            "orders-and-payments#discount-codes"
+          ],
+          "top_5": [
+            "orders-and-payments#discount-codes",
+            "orders-and-payments#when-you-are-charged",
+            "es-700-espresso#first-use",
+            "damaged-or-missing-items#wrong-item-received",
+            "returns-and-refunds#how-to-start-a-return"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t17",
+          "type": "keyword",
+          "question": "How long is the warranty on an air fryer?",
+          "expected": [
+            "warranty#warranty-length"
+          ],
+          "top_5": [
+            "warranty#warranty-length",
+            "repairs-and-spare-parts#repairing-it-yourself",
+            "international-orders#plugs-and-voltage",
+            "af-550-air-fryer#specifications",
+            "af-550-air-fryer#white-smoke"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t18",
+          "type": "keyword",
+          "question": "Can I transfer the warranty to a new owner?",
+          "expected": [
+            "warranty#transferring-the-warranty"
+          ],
+          "top_5": [
+            "warranty#transferring-the-warranty",
+            "warranty#what-the-warranty-covers",
+            "warranty#warranty-length",
+            "orders-and-payments#payment-methods",
+            "returns-and-refunds#exchanges"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t19",
+          "type": "keyword",
+          "question": "How do I delete my account?",
+          "expected": [
+            "account-and-privacy#deleting-an-account"
+          ],
+          "top_5": [
+            "account-and-privacy#deleting-an-account",
+            "account-and-privacy#getting-a-copy-of-your-data",
+            "fernhill-plus#sharing-a-membership",
+            "account-and-privacy#resetting-a-password",
+            "account-and-privacy#marketing-emails"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t20",
+          "type": "keyword",
+          "question": "How much does Fernhill Plus cost?",
+          "expected": [
+            "fernhill-plus#price-and-benefits"
+          ],
+          "top_5": [
+            "fernhill-plus#price-and-benefits",
+            "returns-and-refunds#return-shipping-cost",
+            "fernhill-plus#sharing-a-membership",
+            "repairs-and-spare-parts#out-of-warranty-repairs",
+            "fernhill-plus#points"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t21",
+          "type": "keyword",
+          "question": "How often should I wash the vacuum pre-filter?",
+          "expected": [
+            "vc-320-cordless-vacuum#cleaning-the-filters"
+          ],
+          "top_5": [
+            "vc-320-cordless-vacuum#cleaning-the-filters",
+            "vc-320-cordless-vacuum#loss-of-suction",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "damaged-or-missing-items#parts-missing-from-the-box",
+            "returns-and-refunds#items-that-cannot-be-returned"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t22",
+          "type": "keyword",
+          "question": "What room size does the air purifier cover?",
+          "expected": [
+            "ap-200-air-purifier#specifications"
+          ],
+          "top_5": [
+            "ap-200-air-purifier#specifications",
+            "ap-200-air-purifier#air-quality-light",
+            "ap-200-air-purifier#unusual-smell",
+            "account-and-privacy#data-from-connected-products",
+            "warranty#what-the-warranty-covers"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t23",
+          "type": "keyword",
+          "question": "How do I set no-go zones for the robot?",
+          "expected": [
+            "rv-15-robot-vacuum#no-go-zones-and-schedules"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "rv-15-robot-vacuum#dark-floors",
+            "rv-15-robot-vacuum#error-codes",
+            "ap-200-air-purifier#where-to-place-it",
+            "es-900-espresso#making-espresso"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t24",
+          "type": "keyword",
+          "question": "Which speed should I use for kneading dough?",
+          "expected": [
+            "sm-80-stand-mixer#kneading-dough"
+          ],
+          "top_5": [
+            "sm-80-stand-mixer#kneading-dough",
+            "sm-80-stand-mixer#specifications",
+            "ap-200-air-purifier#specifications",
+            "sm-80-stand-mixer#beater-touches-the-bowl",
+            "sm-80-stand-mixer#cleaning-attachments"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t25",
+          "type": "paraphrase",
+          "question": "The box was crushed and the glass inside is broken",
+          "expected": [
+            "damaged-or-missing-items#item-arrived-damaged"
+          ],
+          "top_5": [
+            "damaged-or-missing-items#wrong-item-received",
+            "damaged-or-missing-items#parts-missing-from-the-box",
+            "returns-and-refunds#condition-of-returned-items",
+            "damaged-or-missing-items#item-arrived-damaged"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "mrr": 0.25,
+          "ndcg@5": 0.43067655807339306
+        },
+        {
+          "id": "t26",
+          "type": "paraphrase",
+          "question": "The app says my package got here but there is nothing on my porch",
+          "expected": [
+            "damaged-or-missing-items#parcel-marked-delivered-but-not-received"
+          ],
+          "top_5": [
+            "account-and-privacy#data-from-connected-products",
+            "ap-200-air-purifier#unusual-smell",
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "rv-15-robot-vacuum#dark-floors",
+            "rv-15-robot-vacuum#connecting-to-wi-fi"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.0,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t27",
+          "type": "paraphrase",
+          "question": "You sent me a toaster but I bought a blender",
+          "expected": [
+            "damaged-or-missing-items#wrong-item-received"
+          ],
+          "top_5": [
+            "to-120-toaster#bread-stuck-in-the-slot",
+            "warranty#warranty-length",
+            "bl-600-blender#motor-stops-while-blending",
+            "to-120-toaster#emptying-crumbs",
+            "shipping#missed-deliveries"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.0,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t28",
+          "type": "paraphrase",
+          "question": "Nobody was home when the courier came. What happens to my stuff?",
+          "expected": [
+            "shipping#missed-deliveries"
+          ],
+          "top_5": [
+            "warranty#what-the-warranty-covers",
+            "rv-15-robot-vacuum#dark-floors",
+            "ap-200-air-purifier#replacing-the-filter",
+            "returns-and-refunds#condition-of-returned-items",
+            "rv-15-robot-vacuum#connecting-to-wi-fi"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.0,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t29",
+          "type": "paraphrase",
+          "question": "Can I split the cost over a few weeks?",
+          "expected": [
+            "orders-and-payments#paying-in-instalments"
+          ],
+          "top_5": [
+            "returns-and-refunds#return-shipping-cost",
+            "sm-80-stand-mixer#oil-leaking-from-the-head",
+            "shipping#delivery-options-and-prices",
+            "orders-and-payments#paying-in-instalments",
+            "to-120-toaster#emptying-crumbs"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "mrr": 0.25,
+          "ndcg@5": 0.43067655807339306
+        },
+        {
+          "id": "t30",
+          "type": "paraphrase",
+          "question": "It got cheaper a week after I bought it. Unfair!",
+          "expected": [
+            "orders-and-payments#price-matching"
+          ],
+          "top_5": [
+            "ap-200-air-purifier#unusual-smell",
+            "orders-and-payments#paying-in-instalments",
+            "to-120-toaster#emptying-crumbs",
+            "es-900-espresso#backflushing-and-descaling",
+            "orders-and-payments#changing-or-cancelling-an-order"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.0,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t31",
+          "type": "paraphrase",
+          "question": "Will your coffee machine work if I take it to London?",
+          "expected": [
+            "international-orders#plugs-and-voltage"
+          ],
+          "top_5": [
+            "es-900-espresso#steaming-milk",
+            "es-700-espresso#first-use",
+            "es-700-espresso#making-espresso",
+            "es-900-espresso#making-espresso",
+            "es-900-espresso#backflushing-and-descaling"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.038461538461538464,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t32",
+          "type": "paraphrase",
+          "question": "How do I stop you sending me promotions?",
+          "expected": [
+            "account-and-privacy#marketing-emails"
+          ],
+          "top_5": [
+            "account-and-privacy#marketing-emails",
+            "orders-and-payments#changing-or-cancelling-an-order",
+            "bl-600-blender#motor-stops-while-blending",
+            "af-550-air-fryer#white-smoke"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t33",
+          "type": "paraphrase",
+          "question": "Does the robot upload a plan of my house to the internet?",
+          "expected": [
+            "account-and-privacy#data-from-connected-products"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "rv-15-robot-vacuum#dark-floors",
+            "orders-and-payments#paying-in-instalments",
+            "rv-15-robot-vacuum#error-codes",
+            "rv-15-robot-vacuum#connecting-to-wi-fi"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.14285714285714285,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t34",
+          "type": "paraphrase",
+          "question": "Water in my cheap kettle never gets hot enough, it clicks off early",
+          "expected": [
+            "kt-210-kettle#kettle-turns-off-before-boiling"
+          ],
+          "top_5": [
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "kt-450-kettle#error-codes",
+            "kt-210-kettle#boiling-water",
+            "fernhill-plus#price-and-benefits",
+            "sm-80-stand-mixer#cleaning-attachments"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t35",
+          "type": "paraphrase",
+          "question": "How do I get white crusty stuff out of the KT-210?",
+          "expected": [
+            "kt-210-kettle#removing-limescale"
+          ],
+          "top_5": [
+            "kt-210-kettle#specifications",
+            "kt-210-kettle#removing-limescale",
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "kt-210-kettle#boiling-water",
+            "af-550-air-fryer#white-smoke"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t36",
+          "type": "paraphrase",
+          "question": "My cordless cleaner barely picks anything up any more",
+          "expected": [
+            "vc-320-cordless-vacuum#loss-of-suction"
+          ],
+          "top_5": [
+            "vc-320-cordless-vacuum#battery-life-and-charging",
+            "sm-80-stand-mixer#kneading-dough",
+            "shipping#delivery-options-and-prices",
+            "account-and-privacy#marketing-emails",
+            "kt-450-kettle#keep-warm-mode"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.1111111111111111,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t37",
+          "type": "paraphrase",
+          "question": "The robot refuses to go onto my black rug",
+          "expected": [
+            "rv-15-robot-vacuum#dark-floors"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#dark-floors",
+            "af-550-air-fryer#white-smoke",
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "orders-and-payments#changing-or-cancelling-an-order",
+            "rv-15-robot-vacuum#error-codes"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t38",
+          "type": "paraphrase",
+          "question": "Smoothie maker cut out halfway and won't restart",
+          "expected": [
+            "bl-600-blender#motor-stops-while-blending"
+          ],
+          "top_5": [
+            "es-900-espresso#error-codes",
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "shipping#order-cut-off-times",
+            "to-120-toaster#browning-uneven",
+            "bl-600-blender#cleaning"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.16666666666666666,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t39",
+          "type": "paraphrase",
+          "question": "Is it safe to puree boiling soup?",
+          "expected": [
+            "bl-600-blender#hot-liquids"
+          ],
+          "top_5": [
+            "kt-210-kettle#boiling-water",
+            "sm-80-stand-mixer#cleaning-attachments",
+            "bl-600-blender#hot-liquids",
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "af-550-air-fryer#cleaning-the-basket"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t40",
+          "type": "paraphrase",
+          "question": "Greasy fumes appear when I cook bacon",
+          "expected": [
+            "af-550-air-fryer#white-smoke"
+          ],
+          "top_5": [
+            "af-550-air-fryer#white-smoke",
+            "returns-and-refunds#refund-timing",
+            "kt-450-kettle#descaling"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t41",
+          "type": "paraphrase",
+          "question": "There is a brown greasy liquid dripping from the mixer",
+          "expected": [
+            "sm-80-stand-mixer#oil-leaking-from-the-head"
+          ],
+          "top_5": [
+            "bl-600-blender#hot-liquids",
+            "sm-80-stand-mixer#oil-leaking-from-the-head",
+            "af-550-air-fryer#white-smoke",
+            "warranty#warranty-length",
+            "sm-80-stand-mixer#cleaning-attachments"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t42",
+          "type": "paraphrase",
+          "question": "A slice is jammed, can I pull it out with a fork?",
+          "expected": [
+            "to-120-toaster#bread-stuck-in-the-slot"
+          ],
+          "top_5": [
+            "to-120-toaster#bread-stuck-in-the-slot",
+            "es-900-espresso#error-codes",
+            "to-120-toaster#emptying-crumbs",
+            "to-120-toaster#browning-uneven",
+            "vc-320-cordless-vacuum#indicator-lights"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t43",
+          "type": "multi",
+          "question": "I want to send back an ES-900 because I changed my mind. How long do I have and what will postage cost me?",
+          "expected": [
+            "returns-and-refunds#return-window",
+            "returns-and-refunds#return-shipping-cost"
+          ],
+          "top_5": [
+            "es-900-espresso#backflushing-and-descaling",
+            "es-900-espresso#specifications",
+            "es-900-espresso#grinder",
+            "es-900-espresso#steaming-milk",
+            "returns-and-refunds#return-shipping-cost"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "mrr": 0.2,
+          "ndcg@5": 0.23719771276929622
+        },
+        {
+          "id": "t44",
+          "type": "multi",
+          "question": "My HF-200 filter is due. How often should it be changed and what does a new one cost?",
+          "expected": [
+            "ap-200-air-purifier#replacing-the-filter",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "ap-200-air-purifier#replacing-the-filter",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "ap-200-air-purifier#unusual-smell",
+            "returns-and-refunds#exchanges",
+            "fernhill-plus#price-and-benefits"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t45",
+          "type": "multi",
+          "question": "Can I steam milk while brewing on the ES-700, and what about the ES-900?",
+          "expected": [
+            "es-700-espresso#steaming-milk",
+            "es-900-espresso#steaming-milk"
+          ],
+          "top_5": [
+            "es-900-espresso#steaming-milk",
+            "es-700-espresso#steaming-milk",
+            "es-900-espresso#specifications",
+            "es-700-espresso#first-use",
+            "es-700-espresso#specifications"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t46",
+          "type": "multi",
+          "question": "Can I use vinegar to descale the KT-210 and the KT-450?",
+          "expected": [
+            "kt-210-kettle#removing-limescale",
+            "kt-450-kettle#descaling"
+          ],
+          "top_5": [
+            "kt-450-kettle#descaling",
+            "kt-210-kettle#specifications",
+            "kt-210-kettle#removing-limescale",
+            "kt-450-kettle#specifications",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876
+        },
+        {
+          "id": "t47",
+          "type": "multi",
+          "question": "The VC-320 light is steady red. What does that mean and how much is the part?",
+          "expected": [
+            "vc-320-cordless-vacuum#indicator-lights",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "vc-320-cordless-vacuum#indicator-lights",
+            "ap-200-air-purifier#air-quality-light",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "vc-320-cordless-vacuum#specifications",
+            "repairs-and-spare-parts#repairing-it-yourself"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876
+        },
+        {
+          "id": "t48",
+          "type": "multi",
+          "question": "I live in Ireland. Who pays customs fees, and do I get a free label if I return my order?",
+          "expected": [
+            "international-orders#customs-and-import-taxes",
+            "international-orders#international-returns"
+          ],
+          "top_5": [
+            "international-orders#customs-and-import-taxes",
+            "fernhill-plus#price-and-benefits",
+            "international-orders#international-returns",
+            "returns-and-refunds#how-to-start-a-return",
+            "returns-and-refunds#return-shipping-cost"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876
+        }
+      ]
+    },
+    "Embeddings only": {
+      "recall@1": 0.6562,
+      "recall@3": 0.9271,
+      "recall@5": 0.9479,
+      "mrr": 0.8137,
+      "ndcg@5": 0.8362,
+      "mrr_interval": [
+        0.7282,
+        0.8988
+      ],
+      "mrr_by_type": {
+        "code": 0.6875,
+        "keyword": 1.0,
+        "paraphrase": 0.7579,
+        "multi": 0.8611
+      },
+      "latency_p50_ms": 7.8,
+      "latency_p95_ms": 11.8,
+      "rows": [
+        {
+          "id": "t01",
+          "type": "code",
+          "question": "What does E04 mean on the ES-700?",
+          "expected": [
+            "es-700-espresso#error-codes"
+          ],
+          "top_5": [
+            "es-700-espresso#error-codes",
+            "es-900-espresso#error-codes",
+            "es-700-espresso#specifications",
+            "es-700-espresso#steaming-milk",
+            "es-900-espresso#specifications"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t02",
+          "type": "code",
+          "question": "What does E04 mean on the ES-900?",
+          "expected": [
+            "es-900-espresso#error-codes"
+          ],
+          "top_5": [
+            "es-900-espresso#error-codes",
+            "es-900-espresso#specifications",
+            "es-700-espresso#error-codes",
+            "rv-15-robot-vacuum#error-codes",
+            "es-700-espresso#specifications"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t03",
+          "type": "code",
+          "question": "RV-15 error E04",
+          "expected": [
+            "rv-15-robot-vacuum#error-codes"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#error-codes",
+            "rv-15-robot-vacuum#specifications",
+            "es-700-espresso#error-codes",
+            "rv-15-robot-vacuum#maintenance",
+            "rv-15-robot-vacuum#connecting-to-wi-fi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t04",
+          "type": "code",
+          "question": "KT-450 E04 what now",
+          "expected": [
+            "kt-450-kettle#error-codes"
+          ],
+          "top_5": [
+            "kt-450-kettle#specifications",
+            "kt-210-kettle#specifications",
+            "kt-450-kettle#error-codes",
+            "es-700-espresso#error-codes",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t05",
+          "type": "code",
+          "question": "AF-550 displays E06",
+          "expected": [
+            "af-550-air-fryer#error-codes"
+          ],
+          "top_5": [
+            "af-550-air-fryer#specifications",
+            "af-550-air-fryer#error-codes",
+            "ap-200-air-purifier#air-quality-light",
+            "vc-320-cordless-vacuum#indicator-lights",
+            "shipping#po-boxes-and-military-addresses"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t06",
+          "type": "code",
+          "question": "Which products does KF-21 fit?",
+          "expected": [
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products"
+          ],
+          "top_5": [
+            "kt-210-kettle#specifications",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "returns-and-refunds#items-that-cannot-be-returned",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "kt-450-kettle#specifications"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t07",
+          "type": "code",
+          "question": "How much does an HF-200 cost?",
+          "expected": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "ap-200-air-purifier#replacing-the-filter",
+            "ap-200-air-purifier#specifications",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "orders-and-payments#paying-in-instalments",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t08",
+          "type": "code",
+          "question": "RR-15 price",
+          "expected": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#specifications",
+            "rv-15-robot-vacuum#maintenance",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "account-and-privacy#data-from-connected-products",
+            "rv-15-robot-vacuum#connecting-to-wi-fi"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t09",
+          "type": "code",
+          "question": "When should I replace the RB-15?",
+          "expected": [
+            "rv-15-robot-vacuum#maintenance"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#maintenance",
+            "rv-15-robot-vacuum#specifications",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "vc-320-cordless-vacuum#indicator-lights",
+            "ap-200-air-purifier#replacing-the-filter"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t10",
+          "type": "code",
+          "question": "My kettle display says CAL",
+          "expected": [
+            "kt-450-kettle#descaling"
+          ],
+          "top_5": [
+            "kt-450-kettle#descaling",
+            "kt-450-kettle#specifications",
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "kt-450-kettle#error-codes",
+            "kt-210-kettle#specifications"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t11",
+          "type": "code",
+          "question": "BS-60 what is it for",
+          "expected": [
+            "bl-600-blender#cleaning",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products"
+          ],
+          "top_5": [
+            "sm-80-stand-mixer#specifications",
+            "kt-450-kettle#error-codes",
+            "bl-600-blender#specifications",
+            "bl-600-blender#cleaning",
+            "af-550-air-fryer#cleaning-the-basket"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "mrr": 0.25,
+          "ndcg@5": 0.2640681225725909
+        },
+        {
+          "id": "t12",
+          "type": "code",
+          "question": "Portafilter size on ES-700",
+          "expected": [
+            "es-700-espresso#specifications"
+          ],
+          "top_5": [
+            "es-700-espresso#specifications",
+            "es-900-espresso#specifications",
+            "es-700-espresso#steaming-milk",
+            "es-700-espresso#error-codes",
+            "af-550-air-fryer#specifications"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t13",
+          "type": "keyword",
+          "question": "How much is Express delivery?",
+          "expected": [
+            "shipping#delivery-options-and-prices"
+          ],
+          "top_5": [
+            "shipping#delivery-options-and-prices",
+            "orders-and-payments#paying-in-instalments",
+            "shipping#splitting-an-order",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "orders-and-payments#when-you-are-charged"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t14",
+          "type": "keyword",
+          "question": "What is the cut-off time for same-day packing?",
+          "expected": [
+            "shipping#order-cut-off-times"
+          ],
+          "top_5": [
+            "shipping#order-cut-off-times",
+            "shipping#missed-deliveries",
+            "shipping#splitting-an-order",
+            "returns-and-refunds#return-window",
+            "damaged-or-missing-items#wrong-item-received"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t15",
+          "type": "keyword",
+          "question": "Can I pay by bank transfer?",
+          "expected": [
+            "orders-and-payments#payment-methods"
+          ],
+          "top_5": [
+            "orders-and-payments#payment-methods",
+            "orders-and-payments#paying-in-instalments",
+            "returns-and-refunds#exchanges",
+            "orders-and-payments#when-you-are-charged",
+            "international-orders#customs-and-import-taxes"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t16",
+          "type": "keyword",
+          "question": "Can I use two discount codes on one order?",
+          "expected": [
+            "orders-and-payments#discount-codes"
+          ],
+          "top_5": [
+            "orders-and-payments#discount-codes",
+            "damaged-or-missing-items#wrong-item-received",
+            "returns-and-refunds#items-that-cannot-be-returned",
+            "returns-and-refunds#exchanges",
+            "fernhill-plus#sharing-a-membership"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t17",
+          "type": "keyword",
+          "question": "How long is the warranty on an air fryer?",
+          "expected": [
+            "warranty#warranty-length"
+          ],
+          "top_5": [
+            "warranty#warranty-length",
+            "warranty#what-the-warranty-covers",
+            "af-550-air-fryer#specifications",
+            "af-550-air-fryer#cleaning-the-basket",
+            "repairs-and-spare-parts#out-of-warranty-repairs"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t18",
+          "type": "keyword",
+          "question": "Can I transfer the warranty to a new owner?",
+          "expected": [
+            "warranty#transferring-the-warranty"
+          ],
+          "top_5": [
+            "warranty#transferring-the-warranty",
+            "warranty#what-the-warranty-covers",
+            "warranty#what-the-warranty-does-not-cover",
+            "warranty#making-a-warranty-claim",
+            "returns-and-refunds#exchanges"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t19",
+          "type": "keyword",
+          "question": "How do I delete my account?",
+          "expected": [
+            "account-and-privacy#deleting-an-account"
+          ],
+          "top_5": [
+            "account-and-privacy#deleting-an-account",
+            "account-and-privacy#marketing-emails",
+            "account-and-privacy#resetting-a-password",
+            "to-120-toaster#emptying-crumbs",
+            "orders-and-payments#changing-or-cancelling-an-order"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t20",
+          "type": "keyword",
+          "question": "How much does Fernhill Plus cost?",
+          "expected": [
+            "fernhill-plus#price-and-benefits"
+          ],
+          "top_5": [
+            "fernhill-plus#price-and-benefits",
+            "returns-and-refunds#return-shipping-cost",
+            "repairs-and-spare-parts#out-of-warranty-repairs",
+            "fernhill-plus#points",
+            "fernhill-plus#renewal-and-cancellation"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t21",
+          "type": "keyword",
+          "question": "How often should I wash the vacuum pre-filter?",
+          "expected": [
+            "vc-320-cordless-vacuum#cleaning-the-filters"
+          ],
+          "top_5": [
+            "vc-320-cordless-vacuum#cleaning-the-filters",
+            "ap-200-air-purifier#replacing-the-filter",
+            "vc-320-cordless-vacuum#loss-of-suction",
+            "ap-200-air-purifier#where-to-place-it",
+            "kt-210-kettle#removing-limescale"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t22",
+          "type": "keyword",
+          "question": "What room size does the air purifier cover?",
+          "expected": [
+            "ap-200-air-purifier#specifications"
+          ],
+          "top_5": [
+            "ap-200-air-purifier#specifications",
+            "ap-200-air-purifier#where-to-place-it",
+            "account-and-privacy#data-from-connected-products",
+            "af-550-air-fryer#specifications",
+            "ap-200-air-purifier#unusual-smell"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t23",
+          "type": "keyword",
+          "question": "How do I set no-go zones for the robot?",
+          "expected": [
+            "rv-15-robot-vacuum#no-go-zones-and-schedules"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "rv-15-robot-vacuum#error-codes",
+            "rv-15-robot-vacuum#dark-floors",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "rv-15-robot-vacuum#maintenance"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t24",
+          "type": "keyword",
+          "question": "Which speed should I use for kneading dough?",
+          "expected": [
+            "sm-80-stand-mixer#kneading-dough"
+          ],
+          "top_5": [
+            "sm-80-stand-mixer#kneading-dough",
+            "sm-80-stand-mixer#specifications",
+            "kt-450-kettle#descaling",
+            "sm-80-stand-mixer#cleaning-attachments",
+            "bl-600-blender#crushing-ice"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t25",
+          "type": "paraphrase",
+          "question": "The box was crushed and the glass inside is broken",
+          "expected": [
+            "damaged-or-missing-items#item-arrived-damaged"
+          ],
+          "top_5": [
+            "damaged-or-missing-items#parts-missing-from-the-box",
+            "returns-and-refunds#condition-of-returned-items",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "returns-and-refunds#items-that-cannot-be-returned",
+            "damaged-or-missing-items#wrong-item-received"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t26",
+          "type": "paraphrase",
+          "question": "The app says my package got here but there is nothing on my porch",
+          "expected": [
+            "damaged-or-missing-items#parcel-marked-delivered-but-not-received"
+          ],
+          "top_5": [
+            "damaged-or-missing-items#parcel-marked-delivered-but-not-received",
+            "shipping#missed-deliveries",
+            "orders-and-payments#when-you-are-charged",
+            "shipping#tracking-a-parcel",
+            "damaged-or-missing-items#wrong-item-received"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t27",
+          "type": "paraphrase",
+          "question": "You sent me a toaster but I bought a blender",
+          "expected": [
+            "damaged-or-missing-items#wrong-item-received"
+          ],
+          "top_5": [
+            "to-120-toaster#bread-stuck-in-the-slot",
+            "warranty#warranty-length",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "to-120-toaster#browning-uneven",
+            "to-120-toaster#specifications"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.14285714285714285,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t28",
+          "type": "paraphrase",
+          "question": "Nobody was home when the courier came. What happens to my stuff?",
+          "expected": [
+            "shipping#missed-deliveries"
+          ],
+          "top_5": [
+            "damaged-or-missing-items#parcel-marked-delivered-but-not-received",
+            "orders-and-payments#when-you-are-charged",
+            "shipping#missed-deliveries",
+            "orders-and-payments#changing-or-cancelling-an-order",
+            "damaged-or-missing-items#item-arrived-damaged"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t29",
+          "type": "paraphrase",
+          "question": "Can I split the cost over a few weeks?",
+          "expected": [
+            "orders-and-payments#paying-in-instalments"
+          ],
+          "top_5": [
+            "shipping#splitting-an-order",
+            "orders-and-payments#paying-in-instalments",
+            "fernhill-plus#renewal-and-cancellation",
+            "repairs-and-spare-parts#out-of-warranty-repairs",
+            "orders-and-payments#when-you-are-charged"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t30",
+          "type": "paraphrase",
+          "question": "It got cheaper a week after I bought it. Unfair!",
+          "expected": [
+            "orders-and-payments#price-matching"
+          ],
+          "top_5": [
+            "orders-and-payments#price-matching",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "returns-and-refunds#exchanges",
+            "orders-and-payments#when-you-are-charged",
+            "damaged-or-missing-items#wrong-item-received"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t31",
+          "type": "paraphrase",
+          "question": "Will your coffee machine work if I take it to London?",
+          "expected": [
+            "international-orders#plugs-and-voltage"
+          ],
+          "top_5": [
+            "es-900-espresso#steaming-milk",
+            "international-orders#countries-we-ship-to",
+            "international-orders#plugs-and-voltage",
+            "international-orders#international-returns",
+            "es-700-espresso#error-codes"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t32",
+          "type": "paraphrase",
+          "question": "How do I stop you sending me promotions?",
+          "expected": [
+            "account-and-privacy#marketing-emails"
+          ],
+          "top_5": [
+            "account-and-privacy#marketing-emails",
+            "returns-and-refunds#how-to-start-a-return",
+            "orders-and-payments#changing-or-cancelling-an-order",
+            "returns-and-refunds#items-that-cannot-be-returned",
+            "damaged-or-missing-items#wrong-item-received"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t33",
+          "type": "paraphrase",
+          "question": "Does the robot upload a plan of my house to the internet?",
+          "expected": [
+            "account-and-privacy#data-from-connected-products"
+          ],
+          "top_5": [
+            "account-and-privacy#data-from-connected-products",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "rv-15-robot-vacuum#error-codes",
+            "rv-15-robot-vacuum#dark-floors"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t34",
+          "type": "paraphrase",
+          "question": "Water in my cheap kettle never gets hot enough, it clicks off early",
+          "expected": [
+            "kt-210-kettle#kettle-turns-off-before-boiling"
+          ],
+          "top_5": [
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "kt-450-kettle#keep-warm-mode",
+            "kt-450-kettle#error-codes",
+            "kt-210-kettle#boiling-water",
+            "bl-600-blender#hot-liquids"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t35",
+          "type": "paraphrase",
+          "question": "How do I get white crusty stuff out of the KT-210?",
+          "expected": [
+            "kt-210-kettle#removing-limescale"
+          ],
+          "top_5": [
+            "kt-210-kettle#specifications",
+            "kt-210-kettle#removing-limescale",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "kt-450-kettle#descaling",
+            "bl-600-blender#cleaning"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t36",
+          "type": "paraphrase",
+          "question": "My cordless cleaner barely picks anything up any more",
+          "expected": [
+            "vc-320-cordless-vacuum#loss-of-suction"
+          ],
+          "top_5": [
+            "vc-320-cordless-vacuum#loss-of-suction",
+            "vc-320-cordless-vacuum#indicator-lights",
+            "vc-320-cordless-vacuum#specifications",
+            "vc-320-cordless-vacuum#cleaning-the-filters",
+            "vc-320-cordless-vacuum#battery-life-and-charging"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t37",
+          "type": "paraphrase",
+          "question": "The robot refuses to go onto my black rug",
+          "expected": [
+            "rv-15-robot-vacuum#dark-floors"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#dark-floors",
+            "rv-15-robot-vacuum#error-codes",
+            "rv-15-robot-vacuum#specifications",
+            "rv-15-robot-vacuum#maintenance",
+            "rv-15-robot-vacuum#no-go-zones-and-schedules"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t38",
+          "type": "paraphrase",
+          "question": "Smoothie maker cut out halfway and won't restart",
+          "expected": [
+            "bl-600-blender#motor-stops-while-blending"
+          ],
+          "top_5": [
+            "bl-600-blender#motor-stops-while-blending",
+            "vc-320-cordless-vacuum#loss-of-suction",
+            "to-120-toaster#browning-uneven",
+            "es-900-espresso#error-codes",
+            "kt-210-kettle#kettle-turns-off-before-boiling"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t39",
+          "type": "paraphrase",
+          "question": "Is it safe to puree boiling soup?",
+          "expected": [
+            "bl-600-blender#hot-liquids"
+          ],
+          "top_5": [
+            "sm-80-stand-mixer#cleaning-attachments",
+            "bl-600-blender#hot-liquids",
+            "kt-450-kettle#descaling",
+            "kt-210-kettle#boiling-water",
+            "kt-210-kettle#kettle-turns-off-before-boiling"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t40",
+          "type": "paraphrase",
+          "question": "Greasy fumes appear when I cook bacon",
+          "expected": [
+            "af-550-air-fryer#white-smoke"
+          ],
+          "top_5": [
+            "af-550-air-fryer#white-smoke",
+            "sm-80-stand-mixer#oil-leaking-from-the-head",
+            "af-550-air-fryer#cleaning-the-basket",
+            "af-550-air-fryer#cooking-times",
+            "af-550-air-fryer#error-codes"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t41",
+          "type": "paraphrase",
+          "question": "There is a brown greasy liquid dripping from the mixer",
+          "expected": [
+            "sm-80-stand-mixer#oil-leaking-from-the-head"
+          ],
+          "top_5": [
+            "sm-80-stand-mixer#oil-leaking-from-the-head",
+            "sm-80-stand-mixer#specifications",
+            "sm-80-stand-mixer#kneading-dough",
+            "af-550-air-fryer#white-smoke",
+            "bl-600-blender#hot-liquids"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t42",
+          "type": "paraphrase",
+          "question": "A slice is jammed, can I pull it out with a fork?",
+          "expected": [
+            "to-120-toaster#bread-stuck-in-the-slot"
+          ],
+          "top_5": [
+            "to-120-toaster#bread-stuck-in-the-slot",
+            "to-120-toaster#emptying-crumbs",
+            "to-120-toaster#browning-uneven",
+            "bl-600-blender#cleaning",
+            "vc-320-cordless-vacuum#loss-of-suction"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t43",
+          "type": "multi",
+          "question": "I want to send back an ES-900 because I changed my mind. How long do I have and what will postage cost me?",
+          "expected": [
+            "returns-and-refunds#return-window",
+            "returns-and-refunds#return-shipping-cost"
+          ],
+          "top_5": [
+            "international-orders#international-returns",
+            "returns-and-refunds#how-to-start-a-return",
+            "damaged-or-missing-items#wrong-item-received",
+            "orders-and-payments#changing-or-cancelling-an-order",
+            "damaged-or-missing-items#item-arrived-damaged"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.16666666666666666,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t44",
+          "type": "multi",
+          "question": "My HF-200 filter is due. How often should it be changed and what does a new one cost?",
+          "expected": [
+            "ap-200-air-purifier#replacing-the-filter",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "ap-200-air-purifier#replacing-the-filter",
+            "vc-320-cordless-vacuum#cleaning-the-filters",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "ap-200-air-purifier#unusual-smell",
+            "kt-210-kettle#removing-limescale"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876
+        },
+        {
+          "id": "t45",
+          "type": "multi",
+          "question": "Can I steam milk while brewing on the ES-700, and what about the ES-900?",
+          "expected": [
+            "es-700-espresso#steaming-milk",
+            "es-900-espresso#steaming-milk"
+          ],
+          "top_5": [
+            "es-700-espresso#steaming-milk",
+            "es-900-espresso#specifications",
+            "es-900-espresso#steaming-milk",
+            "es-700-espresso#specifications",
+            "es-900-espresso#error-codes"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876
+        },
+        {
+          "id": "t46",
+          "type": "multi",
+          "question": "Can I use vinegar to descale the KT-210 and the KT-450?",
+          "expected": [
+            "kt-210-kettle#removing-limescale",
+            "kt-450-kettle#descaling"
+          ],
+          "top_5": [
+            "kt-210-kettle#removing-limescale",
+            "kt-450-kettle#descaling",
+            "kt-210-kettle#specifications",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "kt-450-kettle#specifications"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t47",
+          "type": "multi",
+          "question": "The VC-320 light is steady red. What does that mean and how much is the part?",
+          "expected": [
+            "vc-320-cordless-vacuum#indicator-lights",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "vc-320-cordless-vacuum#indicator-lights",
+            "vc-320-cordless-vacuum#specifications",
+            "ap-200-air-purifier#air-quality-light",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "vc-320-cordless-vacuum#loss-of-suction"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.8772153153380493
+        },
+        {
+          "id": "t48",
+          "type": "multi",
+          "question": "I live in Ireland. Who pays customs fees, and do I get a free label if I return my order?",
+          "expected": [
+            "international-orders#customs-and-import-taxes",
+            "international-orders#international-returns"
+          ],
+          "top_5": [
+            "international-orders#customs-and-import-taxes",
+            "international-orders#international-returns",
+            "returns-and-refunds#how-to-start-a-return",
+            "returns-and-refunds#exchanges",
+            "international-orders#countries-we-ship-to"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      ]
+    },
+    "Hybrid (RRF)": {
+      "recall@1": 0.6458,
+      "recall@3": 0.8438,
+      "recall@5": 0.9062,
+      "mrr": 0.793,
+      "ndcg@5": 0.8086,
+      "mrr_interval": [
+        0.6966,
+        0.8869
+      ],
+      "mrr_by_type": {
+        "code": 0.9028,
+        "keyword": 1.0,
+        "paraphrase": 0.5546,
+        "multi": 0.875
+      },
+      "latency_p50_ms": 8.0,
+      "latency_p95_ms": 11.8,
+      "rows": [
+        {
+          "id": "t01",
+          "type": "code",
+          "question": "What does E04 mean on the ES-700?",
+          "expected": [
+            "es-700-espresso#error-codes"
+          ],
+          "top_5": [
+            "es-700-espresso#error-codes",
+            "es-700-espresso#specifications",
+            "es-700-espresso#steaming-milk",
+            "es-900-espresso#error-codes",
+            "es-700-espresso#first-use"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t02",
+          "type": "code",
+          "question": "What does E04 mean on the ES-900?",
+          "expected": [
+            "es-900-espresso#error-codes"
+          ],
+          "top_5": [
+            "es-900-espresso#error-codes",
+            "es-900-espresso#specifications",
+            "es-900-espresso#backflushing-and-descaling",
+            "es-700-espresso#error-codes",
+            "es-900-espresso#making-espresso"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t03",
+          "type": "code",
+          "question": "RV-15 error E04",
+          "expected": [
+            "rv-15-robot-vacuum#error-codes"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#error-codes",
+            "rv-15-robot-vacuum#specifications",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "rv-15-robot-vacuum#maintenance",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t04",
+          "type": "code",
+          "question": "KT-450 E04 what now",
+          "expected": [
+            "kt-450-kettle#error-codes"
+          ],
+          "top_5": [
+            "kt-450-kettle#specifications",
+            "kt-450-kettle#error-codes",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "kt-210-kettle#specifications",
+            "es-700-espresso#error-codes"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t05",
+          "type": "code",
+          "question": "AF-550 displays E06",
+          "expected": [
+            "af-550-air-fryer#error-codes"
+          ],
+          "top_5": [
+            "af-550-air-fryer#error-codes",
+            "af-550-air-fryer#specifications",
+            "af-550-air-fryer#cleaning-the-basket",
+            "af-550-air-fryer#cooking-times",
+            "af-550-air-fryer#white-smoke"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t06",
+          "type": "code",
+          "question": "Which products does KF-21 fit?",
+          "expected": [
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products"
+          ],
+          "top_5": [
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "kt-210-kettle#removing-limescale",
+            "returns-and-refunds#items-that-cannot-be-returned",
+            "es-900-espresso#specifications"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t07",
+          "type": "code",
+          "question": "How much does an HF-200 cost?",
+          "expected": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "ap-200-air-purifier#replacing-the-filter",
+            "ap-200-air-purifier#specifications",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "fernhill-plus#price-and-benefits",
+            "returns-and-refunds#return-shipping-cost"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t08",
+          "type": "code",
+          "question": "RR-15 price",
+          "expected": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "rv-15-robot-vacuum#maintenance",
+            "rv-15-robot-vacuum#specifications",
+            "fernhill-plus#price-and-benefits",
+            "orders-and-payments#price-matching"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t09",
+          "type": "code",
+          "question": "When should I replace the RB-15?",
+          "expected": [
+            "rv-15-robot-vacuum#maintenance"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#maintenance",
+            "rv-15-robot-vacuum#specifications",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "ap-200-air-purifier#replacing-the-filter"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t10",
+          "type": "code",
+          "question": "My kettle display says CAL",
+          "expected": [
+            "kt-450-kettle#descaling"
+          ],
+          "top_5": [
+            "kt-450-kettle#descaling",
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "kt-450-kettle#specifications",
+            "kt-210-kettle#specifications",
+            "kt-450-kettle#error-codes"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t11",
+          "type": "code",
+          "question": "BS-60 what is it for",
+          "expected": [
+            "bl-600-blender#cleaning",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products"
+          ],
+          "top_5": [
+            "bl-600-blender#cleaning",
+            "kt-450-kettle#keep-warm-mode",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "international-orders#plugs-and-voltage",
+            "sm-80-stand-mixer#specifications"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876
+        },
+        {
+          "id": "t12",
+          "type": "code",
+          "question": "Portafilter size on ES-700",
+          "expected": [
+            "es-700-espresso#specifications"
+          ],
+          "top_5": [
+            "es-700-espresso#specifications",
+            "es-700-espresso#steaming-milk",
+            "es-900-espresso#specifications",
+            "es-700-espresso#error-codes",
+            "es-700-espresso#making-espresso"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t13",
+          "type": "keyword",
+          "question": "How much is Express delivery?",
+          "expected": [
+            "shipping#delivery-options-and-prices"
+          ],
+          "top_5": [
+            "shipping#delivery-options-and-prices",
+            "shipping#splitting-an-order",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "fernhill-plus#price-and-benefits",
+            "shipping#missed-deliveries"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t14",
+          "type": "keyword",
+          "question": "What is the cut-off time for same-day packing?",
+          "expected": [
+            "shipping#order-cut-off-times"
+          ],
+          "top_5": [
+            "shipping#order-cut-off-times",
+            "damaged-or-missing-items#wrong-item-received",
+            "shipping#delivery-options-and-prices",
+            "shipping#tracking-a-parcel",
+            "bl-600-blender#motor-stops-while-blending"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t15",
+          "type": "keyword",
+          "question": "Can I pay by bank transfer?",
+          "expected": [
+            "orders-and-payments#payment-methods"
+          ],
+          "top_5": [
+            "orders-and-payments#payment-methods",
+            "international-orders#customs-and-import-taxes",
+            "shipping#splitting-an-order",
+            "international-orders#international-returns",
+            "warranty#making-a-warranty-claim"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t16",
+          "type": "keyword",
+          "question": "Can I use two discount codes on one order?",
+          "expected": [
+            "orders-and-payments#discount-codes"
+          ],
+          "top_5": [
+            "orders-and-payments#discount-codes",
+            "damaged-or-missing-items#wrong-item-received",
+            "orders-and-payments#when-you-are-charged",
+            "returns-and-refunds#exchanges",
+            "returns-and-refunds#how-to-start-a-return"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t17",
+          "type": "keyword",
+          "question": "How long is the warranty on an air fryer?",
+          "expected": [
+            "warranty#warranty-length"
+          ],
+          "top_5": [
+            "warranty#warranty-length",
+            "af-550-air-fryer#specifications",
+            "warranty#what-the-warranty-covers",
+            "international-orders#plugs-and-voltage",
+            "af-550-air-fryer#cleaning-the-basket"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t18",
+          "type": "keyword",
+          "question": "Can I transfer the warranty to a new owner?",
+          "expected": [
+            "warranty#transferring-the-warranty"
+          ],
+          "top_5": [
+            "warranty#transferring-the-warranty",
+            "warranty#what-the-warranty-covers",
+            "warranty#warranty-length",
+            "warranty#what-the-warranty-does-not-cover",
+            "returns-and-refunds#exchanges"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t19",
+          "type": "keyword",
+          "question": "How do I delete my account?",
+          "expected": [
+            "account-and-privacy#deleting-an-account"
+          ],
+          "top_5": [
+            "account-and-privacy#deleting-an-account",
+            "account-and-privacy#marketing-emails",
+            "account-and-privacy#resetting-a-password",
+            "account-and-privacy#getting-a-copy-of-your-data",
+            "fernhill-plus#renewal-and-cancellation"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t20",
+          "type": "keyword",
+          "question": "How much does Fernhill Plus cost?",
+          "expected": [
+            "fernhill-plus#price-and-benefits"
+          ],
+          "top_5": [
+            "fernhill-plus#price-and-benefits",
+            "returns-and-refunds#return-shipping-cost",
+            "repairs-and-spare-parts#out-of-warranty-repairs",
+            "fernhill-plus#sharing-a-membership",
+            "fernhill-plus#points"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t21",
+          "type": "keyword",
+          "question": "How often should I wash the vacuum pre-filter?",
+          "expected": [
+            "vc-320-cordless-vacuum#cleaning-the-filters"
+          ],
+          "top_5": [
+            "vc-320-cordless-vacuum#cleaning-the-filters",
+            "vc-320-cordless-vacuum#loss-of-suction",
+            "ap-200-air-purifier#replacing-the-filter",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "ap-200-air-purifier#where-to-place-it"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t22",
+          "type": "keyword",
+          "question": "What room size does the air purifier cover?",
+          "expected": [
+            "ap-200-air-purifier#specifications"
+          ],
+          "top_5": [
+            "ap-200-air-purifier#specifications",
+            "account-and-privacy#data-from-connected-products",
+            "ap-200-air-purifier#where-to-place-it",
+            "ap-200-air-purifier#unusual-smell",
+            "ap-200-air-purifier#air-quality-light"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t23",
+          "type": "keyword",
+          "question": "How do I set no-go zones for the robot?",
+          "expected": [
+            "rv-15-robot-vacuum#no-go-zones-and-schedules"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "rv-15-robot-vacuum#dark-floors",
+            "rv-15-robot-vacuum#error-codes",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "ap-200-air-purifier#where-to-place-it"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t24",
+          "type": "keyword",
+          "question": "Which speed should I use for kneading dough?",
+          "expected": [
+            "sm-80-stand-mixer#kneading-dough"
+          ],
+          "top_5": [
+            "sm-80-stand-mixer#kneading-dough",
+            "sm-80-stand-mixer#specifications",
+            "sm-80-stand-mixer#cleaning-attachments",
+            "kt-450-kettle#descaling",
+            "sm-80-stand-mixer#oil-leaking-from-the-head"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t25",
+          "type": "paraphrase",
+          "question": "The box was crushed and the glass inside is broken",
+          "expected": [
+            "damaged-or-missing-items#item-arrived-damaged"
+          ],
+          "top_5": [
+            "damaged-or-missing-items#parts-missing-from-the-box",
+            "returns-and-refunds#condition-of-returned-items",
+            "damaged-or-missing-items#wrong-item-received",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "returns-and-refunds#items-that-cannot-be-returned"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "mrr": 0.25,
+          "ndcg@5": 0.43067655807339306
+        },
+        {
+          "id": "t26",
+          "type": "paraphrase",
+          "question": "The app says my package got here but there is nothing on my porch",
+          "expected": [
+            "damaged-or-missing-items#parcel-marked-delivered-but-not-received"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "account-and-privacy#data-from-connected-products",
+            "damaged-or-missing-items#parcel-marked-delivered-but-not-received",
+            "ap-200-air-purifier#unusual-smell",
+            "shipping#missed-deliveries"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t27",
+          "type": "paraphrase",
+          "question": "You sent me a toaster but I bought a blender",
+          "expected": [
+            "damaged-or-missing-items#wrong-item-received"
+          ],
+          "top_5": [
+            "to-120-toaster#bread-stuck-in-the-slot",
+            "warranty#warranty-length",
+            "to-120-toaster#specifications",
+            "to-120-toaster#emptying-crumbs",
+            "to-120-toaster#browning-uneven"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.07142857142857142,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t28",
+          "type": "paraphrase",
+          "question": "Nobody was home when the courier came. What happens to my stuff?",
+          "expected": [
+            "shipping#missed-deliveries"
+          ],
+          "top_5": [
+            "returns-and-refunds#condition-of-returned-items",
+            "warranty#what-the-warranty-covers",
+            "damaged-or-missing-items#parcel-marked-delivered-but-not-received",
+            "orders-and-payments#when-you-are-charged",
+            "rv-15-robot-vacuum#dark-floors"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.14285714285714285,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t29",
+          "type": "paraphrase",
+          "question": "Can I split the cost over a few weeks?",
+          "expected": [
+            "orders-and-payments#paying-in-instalments"
+          ],
+          "top_5": [
+            "orders-and-payments#paying-in-instalments",
+            "repairs-and-spare-parts#out-of-warranty-repairs",
+            "fernhill-plus#price-and-benefits",
+            "shipping#delivery-options-and-prices",
+            "returns-and-refunds#return-shipping-cost"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t30",
+          "type": "paraphrase",
+          "question": "It got cheaper a week after I bought it. Unfair!",
+          "expected": [
+            "orders-and-payments#price-matching"
+          ],
+          "top_5": [
+            "orders-and-payments#changing-or-cancelling-an-order",
+            "orders-and-payments#paying-in-instalments",
+            "ap-200-air-purifier#unusual-smell",
+            "repairs-and-spare-parts#out-of-warranty-repairs",
+            "fernhill-plus#points"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.125,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t31",
+          "type": "paraphrase",
+          "question": "Will your coffee machine work if I take it to London?",
+          "expected": [
+            "international-orders#plugs-and-voltage"
+          ],
+          "top_5": [
+            "es-900-espresso#steaming-milk",
+            "es-900-espresso#making-espresso",
+            "es-700-espresso#first-use",
+            "es-700-espresso#making-espresso",
+            "es-900-espresso#specifications"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.14285714285714285,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t32",
+          "type": "paraphrase",
+          "question": "How do I stop you sending me promotions?",
+          "expected": [
+            "account-and-privacy#marketing-emails"
+          ],
+          "top_5": [
+            "account-and-privacy#marketing-emails",
+            "orders-and-payments#changing-or-cancelling-an-order",
+            "bl-600-blender#motor-stops-while-blending",
+            "returns-and-refunds#how-to-start-a-return",
+            "af-550-air-fryer#white-smoke"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t33",
+          "type": "paraphrase",
+          "question": "Does the robot upload a plan of my house to the internet?",
+          "expected": [
+            "account-and-privacy#data-from-connected-products"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "rv-15-robot-vacuum#dark-floors",
+            "account-and-privacy#data-from-connected-products",
+            "rv-15-robot-vacuum#error-codes"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "mrr": 0.25,
+          "ndcg@5": 0.43067655807339306
+        },
+        {
+          "id": "t34",
+          "type": "paraphrase",
+          "question": "Water in my cheap kettle never gets hot enough, it clicks off early",
+          "expected": [
+            "kt-210-kettle#kettle-turns-off-before-boiling"
+          ],
+          "top_5": [
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "kt-450-kettle#error-codes",
+            "kt-210-kettle#boiling-water",
+            "kt-450-kettle#keep-warm-mode",
+            "bl-600-blender#hot-liquids"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t35",
+          "type": "paraphrase",
+          "question": "How do I get white crusty stuff out of the KT-210?",
+          "expected": [
+            "kt-210-kettle#removing-limescale"
+          ],
+          "top_5": [
+            "kt-210-kettle#specifications",
+            "kt-210-kettle#removing-limescale",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "af-550-air-fryer#white-smoke",
+            "kt-450-kettle#descaling"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t36",
+          "type": "paraphrase",
+          "question": "My cordless cleaner barely picks anything up any more",
+          "expected": [
+            "vc-320-cordless-vacuum#loss-of-suction"
+          ],
+          "top_5": [
+            "vc-320-cordless-vacuum#battery-life-and-charging",
+            "vc-320-cordless-vacuum#specifications",
+            "vc-320-cordless-vacuum#loss-of-suction",
+            "vc-320-cordless-vacuum#cleaning-the-filters",
+            "vc-320-cordless-vacuum#indicator-lights"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t37",
+          "type": "paraphrase",
+          "question": "The robot refuses to go onto my black rug",
+          "expected": [
+            "rv-15-robot-vacuum#dark-floors"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#dark-floors",
+            "rv-15-robot-vacuum#error-codes",
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "rv-15-robot-vacuum#specifications",
+            "rv-15-robot-vacuum#connecting-to-wi-fi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t38",
+          "type": "paraphrase",
+          "question": "Smoothie maker cut out halfway and won't restart",
+          "expected": [
+            "bl-600-blender#motor-stops-while-blending"
+          ],
+          "top_5": [
+            "es-900-espresso#error-codes",
+            "bl-600-blender#motor-stops-while-blending",
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "to-120-toaster#browning-uneven",
+            "kt-210-kettle#removing-limescale"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t39",
+          "type": "paraphrase",
+          "question": "Is it safe to puree boiling soup?",
+          "expected": [
+            "bl-600-blender#hot-liquids"
+          ],
+          "top_5": [
+            "sm-80-stand-mixer#cleaning-attachments",
+            "kt-210-kettle#boiling-water",
+            "bl-600-blender#hot-liquids",
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "af-550-air-fryer#cleaning-the-basket"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t40",
+          "type": "paraphrase",
+          "question": "Greasy fumes appear when I cook bacon",
+          "expected": [
+            "af-550-air-fryer#white-smoke"
+          ],
+          "top_5": [
+            "af-550-air-fryer#white-smoke",
+            "kt-450-kettle#descaling",
+            "returns-and-refunds#refund-timing",
+            "sm-80-stand-mixer#oil-leaking-from-the-head",
+            "af-550-air-fryer#cleaning-the-basket"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t41",
+          "type": "paraphrase",
+          "question": "There is a brown greasy liquid dripping from the mixer",
+          "expected": [
+            "sm-80-stand-mixer#oil-leaking-from-the-head"
+          ],
+          "top_5": [
+            "sm-80-stand-mixer#oil-leaking-from-the-head",
+            "bl-600-blender#hot-liquids",
+            "af-550-air-fryer#white-smoke",
+            "sm-80-stand-mixer#specifications",
+            "sm-80-stand-mixer#kneading-dough"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t42",
+          "type": "paraphrase",
+          "question": "A slice is jammed, can I pull it out with a fork?",
+          "expected": [
+            "to-120-toaster#bread-stuck-in-the-slot"
+          ],
+          "top_5": [
+            "to-120-toaster#bread-stuck-in-the-slot",
+            "to-120-toaster#emptying-crumbs",
+            "to-120-toaster#browning-uneven",
+            "es-900-espresso#error-codes",
+            "to-120-toaster#specifications"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t43",
+          "type": "multi",
+          "question": "I want to send back an ES-900 because I changed my mind. How long do I have and what will postage cost me?",
+          "expected": [
+            "returns-and-refunds#return-window",
+            "returns-and-refunds#return-shipping-cost"
+          ],
+          "top_5": [
+            "damaged-or-missing-items#wrong-item-received",
+            "international-orders#international-returns",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "returns-and-refunds#return-shipping-cost",
+            "es-900-espresso#specifications"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "mrr": 0.25,
+          "ndcg@5": 0.2640681225725909
+        },
+        {
+          "id": "t44",
+          "type": "multi",
+          "question": "My HF-200 filter is due. How often should it be changed and what does a new one cost?",
+          "expected": [
+            "ap-200-air-purifier#replacing-the-filter",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "ap-200-air-purifier#replacing-the-filter",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "ap-200-air-purifier#unusual-smell",
+            "ap-200-air-purifier#where-to-place-it",
+            "vc-320-cordless-vacuum#cleaning-the-filters"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t45",
+          "type": "multi",
+          "question": "Can I steam milk while brewing on the ES-700, and what about the ES-900?",
+          "expected": [
+            "es-700-espresso#steaming-milk",
+            "es-900-espresso#steaming-milk"
+          ],
+          "top_5": [
+            "es-700-espresso#steaming-milk",
+            "es-900-espresso#steaming-milk",
+            "es-900-espresso#specifications",
+            "es-700-espresso#specifications",
+            "es-700-espresso#first-use"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t46",
+          "type": "multi",
+          "question": "Can I use vinegar to descale the KT-210 and the KT-450?",
+          "expected": [
+            "kt-210-kettle#removing-limescale",
+            "kt-450-kettle#descaling"
+          ],
+          "top_5": [
+            "kt-450-kettle#descaling",
+            "kt-210-kettle#removing-limescale",
+            "kt-210-kettle#specifications",
+            "kt-450-kettle#specifications",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t47",
+          "type": "multi",
+          "question": "The VC-320 light is steady red. What does that mean and how much is the part?",
+          "expected": [
+            "vc-320-cordless-vacuum#indicator-lights",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "vc-320-cordless-vacuum#indicator-lights",
+            "ap-200-air-purifier#air-quality-light",
+            "vc-320-cordless-vacuum#specifications",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "vc-320-cordless-vacuum#loss-of-suction"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.8772153153380493
+        },
+        {
+          "id": "t48",
+          "type": "multi",
+          "question": "I live in Ireland. Who pays customs fees, and do I get a free label if I return my order?",
+          "expected": [
+            "international-orders#customs-and-import-taxes",
+            "international-orders#international-returns"
+          ],
+          "top_5": [
+            "international-orders#customs-and-import-taxes",
+            "international-orders#international-returns",
+            "returns-and-refunds#how-to-start-a-return",
+            "international-orders#countries-we-ship-to",
+            "returns-and-refunds#return-shipping-cost"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      ]
+    },
+    "Embeddings + reranker": {
+      "recall@1": 0.75,
+      "recall@3": 0.875,
+      "recall@5": 0.9479,
+      "mrr": 0.8656,
+      "ndcg@5": 0.8774,
+      "mrr_interval": [
+        0.7787,
+        0.9417
+      ],
+      "mrr_by_type": {
+        "code": 1.0,
+        "keyword": 1.0,
+        "paraphrase": 0.686,
+        "multi": 0.8667
+      },
+      "latency_p50_ms": 295.6,
+      "latency_p95_ms": 351.9,
+      "rows": [
+        {
+          "id": "t01",
+          "type": "code",
+          "question": "What does E04 mean on the ES-700?",
+          "expected": [
+            "es-700-espresso#error-codes"
+          ],
+          "top_5": [
+            "es-700-espresso#error-codes",
+            "es-900-espresso#error-codes",
+            "es-700-espresso#specifications",
+            "es-700-espresso#steaming-milk",
+            "es-700-espresso#descaling"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t02",
+          "type": "code",
+          "question": "What does E04 mean on the ES-900?",
+          "expected": [
+            "es-900-espresso#error-codes"
+          ],
+          "top_5": [
+            "es-900-espresso#error-codes",
+            "es-700-espresso#error-codes",
+            "es-900-espresso#specifications",
+            "es-900-espresso#steaming-milk",
+            "es-900-espresso#grinder"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t03",
+          "type": "code",
+          "question": "RV-15 error E04",
+          "expected": [
+            "rv-15-robot-vacuum#error-codes"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#error-codes",
+            "rv-15-robot-vacuum#dark-floors",
+            "rv-15-robot-vacuum#specifications",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "rv-15-robot-vacuum#maintenance"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t04",
+          "type": "code",
+          "question": "KT-450 E04 what now",
+          "expected": [
+            "kt-450-kettle#error-codes"
+          ],
+          "top_5": [
+            "kt-450-kettle#error-codes",
+            "kt-450-kettle#specifications",
+            "kt-450-kettle#setting-a-temperature",
+            "kt-450-kettle#keep-warm-mode",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t05",
+          "type": "code",
+          "question": "AF-550 displays E06",
+          "expected": [
+            "af-550-air-fryer#error-codes"
+          ],
+          "top_5": [
+            "af-550-air-fryer#error-codes",
+            "af-550-air-fryer#specifications",
+            "af-550-air-fryer#cleaning-the-basket",
+            "af-550-air-fryer#cooking-times",
+            "es-900-espresso#error-codes"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t06",
+          "type": "code",
+          "question": "Which products does KF-21 fit?",
+          "expected": [
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products"
+          ],
+          "top_5": [
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "kt-210-kettle#removing-limescale",
+            "kt-210-kettle#specifications",
+            "kt-450-kettle#specifications",
+            "ap-200-air-purifier#replacing-the-filter"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t07",
+          "type": "code",
+          "question": "How much does an HF-200 cost?",
+          "expected": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "ap-200-air-purifier#replacing-the-filter",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "shipping#delivery-options-and-prices",
+            "ap-200-air-purifier#specifications"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t08",
+          "type": "code",
+          "question": "RR-15 price",
+          "expected": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "rv-15-robot-vacuum#maintenance",
+            "rv-15-robot-vacuum#specifications",
+            "shipping#delivery-options-and-prices",
+            "rv-15-robot-vacuum#connecting-to-wi-fi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t09",
+          "type": "code",
+          "question": "When should I replace the RB-15?",
+          "expected": [
+            "rv-15-robot-vacuum#maintenance"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#maintenance",
+            "ap-200-air-purifier#replacing-the-filter",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "rv-15-robot-vacuum#specifications"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t10",
+          "type": "code",
+          "question": "My kettle display says CAL",
+          "expected": [
+            "kt-450-kettle#descaling"
+          ],
+          "top_5": [
+            "kt-450-kettle#descaling",
+            "kt-450-kettle#specifications",
+            "kt-450-kettle#setting-a-temperature",
+            "kt-210-kettle#specifications",
+            "kt-210-kettle#kettle-turns-off-before-boiling"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t11",
+          "type": "code",
+          "question": "BS-60 what is it for",
+          "expected": [
+            "bl-600-blender#cleaning",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products"
+          ],
+          "top_5": [
+            "bl-600-blender#cleaning",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "bl-600-blender#specifications",
+            "international-orders#plugs-and-voltage",
+            "af-550-air-fryer#cleaning-the-basket"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t12",
+          "type": "code",
+          "question": "Portafilter size on ES-700",
+          "expected": [
+            "es-700-espresso#specifications"
+          ],
+          "top_5": [
+            "es-700-espresso#specifications",
+            "es-900-espresso#specifications",
+            "es-700-espresso#making-espresso",
+            "es-700-espresso#descaling",
+            "es-700-espresso#error-codes"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t13",
+          "type": "keyword",
+          "question": "How much is Express delivery?",
+          "expected": [
+            "shipping#delivery-options-and-prices"
+          ],
+          "top_5": [
+            "shipping#delivery-options-and-prices",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "fernhill-plus#price-and-benefits",
+            "orders-and-payments#paying-in-instalments",
+            "returns-and-refunds#return-shipping-cost"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t14",
+          "type": "keyword",
+          "question": "What is the cut-off time for same-day packing?",
+          "expected": [
+            "shipping#order-cut-off-times"
+          ],
+          "top_5": [
+            "shipping#order-cut-off-times",
+            "damaged-or-missing-items#wrong-item-received",
+            "shipping#tracking-a-parcel",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "returns-and-refunds#return-window"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t15",
+          "type": "keyword",
+          "question": "Can I pay by bank transfer?",
+          "expected": [
+            "orders-and-payments#payment-methods"
+          ],
+          "top_5": [
+            "orders-and-payments#payment-methods",
+            "orders-and-payments#paying-in-instalments",
+            "orders-and-payments#when-you-are-charged",
+            "international-orders#international-returns",
+            "returns-and-refunds#exchanges"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t16",
+          "type": "keyword",
+          "question": "Can I use two discount codes on one order?",
+          "expected": [
+            "orders-and-payments#discount-codes"
+          ],
+          "top_5": [
+            "orders-and-payments#discount-codes",
+            "orders-and-payments#when-you-are-charged",
+            "orders-and-payments#price-matching",
+            "orders-and-payments#payment-methods",
+            "returns-and-refunds#exchanges"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t17",
+          "type": "keyword",
+          "question": "How long is the warranty on an air fryer?",
+          "expected": [
+            "warranty#warranty-length"
+          ],
+          "top_5": [
+            "warranty#warranty-length",
+            "af-550-air-fryer#cooking-times",
+            "af-550-air-fryer#specifications",
+            "af-550-air-fryer#cleaning-the-basket",
+            "international-orders#plugs-and-voltage"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t18",
+          "type": "keyword",
+          "question": "Can I transfer the warranty to a new owner?",
+          "expected": [
+            "warranty#transferring-the-warranty"
+          ],
+          "top_5": [
+            "warranty#transferring-the-warranty",
+            "warranty#what-the-warranty-covers",
+            "warranty#making-a-warranty-claim",
+            "warranty#what-the-warranty-does-not-cover",
+            "repairs-and-spare-parts#repairing-it-yourself"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t19",
+          "type": "keyword",
+          "question": "How do I delete my account?",
+          "expected": [
+            "account-and-privacy#deleting-an-account"
+          ],
+          "top_5": [
+            "account-and-privacy#deleting-an-account",
+            "account-and-privacy#resetting-a-password",
+            "orders-and-payments#changing-or-cancelling-an-order",
+            "account-and-privacy#marketing-emails",
+            "fernhill-plus#renewal-and-cancellation"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t20",
+          "type": "keyword",
+          "question": "How much does Fernhill Plus cost?",
+          "expected": [
+            "fernhill-plus#price-and-benefits"
+          ],
+          "top_5": [
+            "fernhill-plus#price-and-benefits",
+            "returns-and-refunds#return-shipping-cost",
+            "fernhill-plus#points",
+            "repairs-and-spare-parts#out-of-warranty-repairs",
+            "fernhill-plus#renewal-and-cancellation"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t21",
+          "type": "keyword",
+          "question": "How often should I wash the vacuum pre-filter?",
+          "expected": [
+            "vc-320-cordless-vacuum#cleaning-the-filters"
+          ],
+          "top_5": [
+            "vc-320-cordless-vacuum#cleaning-the-filters",
+            "vc-320-cordless-vacuum#loss-of-suction",
+            "ap-200-air-purifier#replacing-the-filter",
+            "rv-15-robot-vacuum#maintenance",
+            "kt-210-kettle#removing-limescale"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t22",
+          "type": "keyword",
+          "question": "What room size does the air purifier cover?",
+          "expected": [
+            "ap-200-air-purifier#specifications"
+          ],
+          "top_5": [
+            "ap-200-air-purifier#specifications",
+            "ap-200-air-purifier#where-to-place-it",
+            "account-and-privacy#data-from-connected-products",
+            "ap-200-air-purifier#air-quality-light",
+            "ap-200-air-purifier#replacing-the-filter"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t23",
+          "type": "keyword",
+          "question": "How do I set no-go zones for the robot?",
+          "expected": [
+            "rv-15-robot-vacuum#no-go-zones-and-schedules"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "rv-15-robot-vacuum#dark-floors",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "rv-15-robot-vacuum#error-codes",
+            "account-and-privacy#data-from-connected-products"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t24",
+          "type": "keyword",
+          "question": "Which speed should I use for kneading dough?",
+          "expected": [
+            "sm-80-stand-mixer#kneading-dough"
+          ],
+          "top_5": [
+            "sm-80-stand-mixer#kneading-dough",
+            "sm-80-stand-mixer#specifications",
+            "es-700-espresso#making-espresso",
+            "sm-80-stand-mixer#oil-leaking-from-the-head",
+            "sm-80-stand-mixer#cleaning-attachments"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t25",
+          "type": "paraphrase",
+          "question": "The box was crushed and the glass inside is broken",
+          "expected": [
+            "damaged-or-missing-items#item-arrived-damaged"
+          ],
+          "top_5": [
+            "damaged-or-missing-items#parts-missing-from-the-box",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "damaged-or-missing-items#wrong-item-received",
+            "returns-and-refunds#condition-of-returned-items",
+            "returns-and-refunds#return-window"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t26",
+          "type": "paraphrase",
+          "question": "The app says my package got here but there is nothing on my porch",
+          "expected": [
+            "damaged-or-missing-items#parcel-marked-delivered-but-not-received"
+          ],
+          "top_5": [
+            "damaged-or-missing-items#parcel-marked-delivered-but-not-received",
+            "damaged-or-missing-items#parts-missing-from-the-box",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "returns-and-refunds#condition-of-returned-items",
+            "rv-15-robot-vacuum#no-go-zones-and-schedules"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t27",
+          "type": "paraphrase",
+          "question": "You sent me a toaster but I bought a blender",
+          "expected": [
+            "damaged-or-missing-items#wrong-item-received"
+          ],
+          "top_5": [
+            "warranty#warranty-length",
+            "bl-600-blender#motor-stops-while-blending",
+            "bl-600-blender#specifications",
+            "to-120-toaster#specifications",
+            "international-orders#plugs-and-voltage"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.09090909090909091,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t28",
+          "type": "paraphrase",
+          "question": "Nobody was home when the courier came. What happens to my stuff?",
+          "expected": [
+            "shipping#missed-deliveries"
+          ],
+          "top_5": [
+            "damaged-or-missing-items#item-arrived-damaged",
+            "damaged-or-missing-items#parcel-marked-delivered-but-not-received",
+            "shipping#missed-deliveries",
+            "shipping#splitting-an-order",
+            "shipping#tracking-a-parcel"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t29",
+          "type": "paraphrase",
+          "question": "Can I split the cost over a few weeks?",
+          "expected": [
+            "orders-and-payments#paying-in-instalments"
+          ],
+          "top_5": [
+            "shipping#splitting-an-order",
+            "orders-and-payments#price-matching",
+            "orders-and-payments#paying-in-instalments",
+            "repairs-and-spare-parts#out-of-warranty-repairs",
+            "shipping#delivery-options-and-prices"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t30",
+          "type": "paraphrase",
+          "question": "It got cheaper a week after I bought it. Unfair!",
+          "expected": [
+            "orders-and-payments#price-matching"
+          ],
+          "top_5": [
+            "damaged-or-missing-items#item-arrived-damaged",
+            "orders-and-payments#paying-in-instalments",
+            "repairs-and-spare-parts#out-of-warranty-repairs",
+            "orders-and-payments#price-matching",
+            "damaged-or-missing-items#wrong-item-received"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "mrr": 0.25,
+          "ndcg@5": 0.43067655807339306
+        },
+        {
+          "id": "t31",
+          "type": "paraphrase",
+          "question": "Will your coffee machine work if I take it to London?",
+          "expected": [
+            "international-orders#plugs-and-voltage"
+          ],
+          "top_5": [
+            "es-700-espresso#making-espresso",
+            "es-900-espresso#making-espresso",
+            "es-700-espresso#first-use",
+            "es-900-espresso#steaming-milk",
+            "es-700-espresso#specifications"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.09090909090909091,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t32",
+          "type": "paraphrase",
+          "question": "How do I stop you sending me promotions?",
+          "expected": [
+            "account-and-privacy#marketing-emails"
+          ],
+          "top_5": [
+            "account-and-privacy#marketing-emails",
+            "orders-and-payments#changing-or-cancelling-an-order",
+            "damaged-or-missing-items#wrong-item-received",
+            "shipping#splitting-an-order",
+            "returns-and-refunds#exchanges"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t33",
+          "type": "paraphrase",
+          "question": "Does the robot upload a plan of my house to the internet?",
+          "expected": [
+            "account-and-privacy#data-from-connected-products"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "rv-15-robot-vacuum#dark-floors",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "account-and-privacy#data-from-connected-products",
+            "rv-15-robot-vacuum#specifications"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "mrr": 0.25,
+          "ndcg@5": 0.43067655807339306
+        },
+        {
+          "id": "t34",
+          "type": "paraphrase",
+          "question": "Water in my cheap kettle never gets hot enough, it clicks off early",
+          "expected": [
+            "kt-210-kettle#kettle-turns-off-before-boiling"
+          ],
+          "top_5": [
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "kt-210-kettle#boiling-water",
+            "kt-450-kettle#error-codes",
+            "kt-450-kettle#keep-warm-mode",
+            "kt-210-kettle#removing-limescale"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t35",
+          "type": "paraphrase",
+          "question": "How do I get white crusty stuff out of the KT-210?",
+          "expected": [
+            "kt-210-kettle#removing-limescale"
+          ],
+          "top_5": [
+            "kt-210-kettle#removing-limescale",
+            "kt-210-kettle#specifications",
+            "kt-450-kettle#descaling",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "kt-450-kettle#specifications"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t36",
+          "type": "paraphrase",
+          "question": "My cordless cleaner barely picks anything up any more",
+          "expected": [
+            "vc-320-cordless-vacuum#loss-of-suction"
+          ],
+          "top_5": [
+            "vc-320-cordless-vacuum#cleaning-the-filters",
+            "vc-320-cordless-vacuum#loss-of-suction",
+            "vc-320-cordless-vacuum#specifications",
+            "vc-320-cordless-vacuum#battery-life-and-charging",
+            "vc-320-cordless-vacuum#indicator-lights"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t37",
+          "type": "paraphrase",
+          "question": "The robot refuses to go onto my black rug",
+          "expected": [
+            "rv-15-robot-vacuum#dark-floors"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#dark-floors",
+            "rv-15-robot-vacuum#error-codes",
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "account-and-privacy#data-from-connected-products"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t38",
+          "type": "paraphrase",
+          "question": "Smoothie maker cut out halfway and won't restart",
+          "expected": [
+            "bl-600-blender#motor-stops-while-blending"
+          ],
+          "top_5": [
+            "bl-600-blender#motor-stops-while-blending",
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "to-120-toaster#browning-uneven",
+            "kt-210-kettle#removing-limescale",
+            "es-900-espresso#error-codes"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t39",
+          "type": "paraphrase",
+          "question": "Is it safe to puree boiling soup?",
+          "expected": [
+            "bl-600-blender#hot-liquids"
+          ],
+          "top_5": [
+            "bl-600-blender#hot-liquids",
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "af-550-air-fryer#cleaning-the-basket",
+            "kt-210-kettle#boiling-water",
+            "sm-80-stand-mixer#cleaning-attachments"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t40",
+          "type": "paraphrase",
+          "question": "Greasy fumes appear when I cook bacon",
+          "expected": [
+            "af-550-air-fryer#white-smoke"
+          ],
+          "top_5": [
+            "af-550-air-fryer#white-smoke",
+            "vc-320-cordless-vacuum#indicator-lights",
+            "af-550-air-fryer#cleaning-the-basket",
+            "kt-450-kettle#descaling",
+            "sm-80-stand-mixer#oil-leaking-from-the-head"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t41",
+          "type": "paraphrase",
+          "question": "There is a brown greasy liquid dripping from the mixer",
+          "expected": [
+            "sm-80-stand-mixer#oil-leaking-from-the-head"
+          ],
+          "top_5": [
+            "sm-80-stand-mixer#oil-leaking-from-the-head",
+            "af-550-air-fryer#white-smoke",
+            "bl-600-blender#hot-liquids",
+            "sm-80-stand-mixer#cleaning-attachments",
+            "sm-80-stand-mixer#specifications"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t42",
+          "type": "paraphrase",
+          "question": "A slice is jammed, can I pull it out with a fork?",
+          "expected": [
+            "to-120-toaster#bread-stuck-in-the-slot"
+          ],
+          "top_5": [
+            "to-120-toaster#bread-stuck-in-the-slot",
+            "to-120-toaster#emptying-crumbs",
+            "to-120-toaster#browning-uneven",
+            "es-900-espresso#error-codes",
+            "to-120-toaster#specifications"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t43",
+          "type": "multi",
+          "question": "I want to send back an ES-900 because I changed my mind. How long do I have and what will postage cost me?",
+          "expected": [
+            "returns-and-refunds#return-window",
+            "returns-and-refunds#return-shipping-cost"
+          ],
+          "top_5": [
+            "international-orders#international-returns",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "es-900-espresso#specifications",
+            "damaged-or-missing-items#wrong-item-received",
+            "returns-and-refunds#return-shipping-cost"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "mrr": 0.2,
+          "ndcg@5": 0.23719771276929622
+        },
+        {
+          "id": "t44",
+          "type": "multi",
+          "question": "My HF-200 filter is due. How often should it be changed and what does a new one cost?",
+          "expected": [
+            "ap-200-air-purifier#replacing-the-filter",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "ap-200-air-purifier#replacing-the-filter",
+            "ap-200-air-purifier#unusual-smell",
+            "vc-320-cordless-vacuum#cleaning-the-filters",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "kt-210-kettle#removing-limescale"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.8772153153380493
+        },
+        {
+          "id": "t45",
+          "type": "multi",
+          "question": "Can I steam milk while brewing on the ES-700, and what about the ES-900?",
+          "expected": [
+            "es-700-espresso#steaming-milk",
+            "es-900-espresso#steaming-milk"
+          ],
+          "top_5": [
+            "es-700-espresso#steaming-milk",
+            "es-900-espresso#steaming-milk",
+            "es-900-espresso#specifications",
+            "es-700-espresso#first-use",
+            "es-900-espresso#making-espresso"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t46",
+          "type": "multi",
+          "question": "Can I use vinegar to descale the KT-210 and the KT-450?",
+          "expected": [
+            "kt-210-kettle#removing-limescale",
+            "kt-450-kettle#descaling"
+          ],
+          "top_5": [
+            "kt-450-kettle#descaling",
+            "kt-210-kettle#removing-limescale",
+            "es-900-espresso#backflushing-and-descaling",
+            "kt-450-kettle#specifications",
+            "kt-210-kettle#specifications"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t47",
+          "type": "multi",
+          "question": "The VC-320 light is steady red. What does that mean and how much is the part?",
+          "expected": [
+            "vc-320-cordless-vacuum#indicator-lights",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "vc-320-cordless-vacuum#indicator-lights",
+            "vc-320-cordless-vacuum#specifications",
+            "vc-320-cordless-vacuum#battery-life-and-charging",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "vc-320-cordless-vacuum#cleaning-the-filters"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.8772153153380493
+        },
+        {
+          "id": "t48",
+          "type": "multi",
+          "question": "I live in Ireland. Who pays customs fees, and do I get a free label if I return my order?",
+          "expected": [
+            "international-orders#customs-and-import-taxes",
+            "international-orders#international-returns"
+          ],
+          "top_5": [
+            "international-orders#customs-and-import-taxes",
+            "international-orders#international-returns",
+            "returns-and-refunds#how-to-start-a-return",
+            "returns-and-refunds#exchanges",
+            "returns-and-refunds#return-shipping-cost"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      ]
+    },
+    "Hybrid + reranker": {
+      "recall@1": 0.75,
+      "recall@3": 0.875,
+      "recall@5": 0.9375,
+      "mrr": 0.8643,
+      "ndcg@5": 0.8725,
+      "mrr_interval": [
+        0.7758,
+        0.941
+      ],
+      "mrr_by_type": {
+        "code": 1.0,
+        "keyword": 1.0,
+        "paraphrase": 0.6845,
+        "multi": 0.8611
+      },
+      "latency_p50_ms": 293.3,
+      "latency_p95_ms": 337.2,
+      "rows": [
+        {
+          "id": "t01",
+          "type": "code",
+          "question": "What does E04 mean on the ES-700?",
+          "expected": [
+            "es-700-espresso#error-codes"
+          ],
+          "top_5": [
+            "es-700-espresso#error-codes",
+            "es-900-espresso#error-codes",
+            "es-700-espresso#specifications",
+            "es-700-espresso#steaming-milk",
+            "es-700-espresso#descaling"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t02",
+          "type": "code",
+          "question": "What does E04 mean on the ES-900?",
+          "expected": [
+            "es-900-espresso#error-codes"
+          ],
+          "top_5": [
+            "es-900-espresso#error-codes",
+            "es-700-espresso#error-codes",
+            "es-900-espresso#specifications",
+            "es-900-espresso#steaming-milk",
+            "es-900-espresso#grinder"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t03",
+          "type": "code",
+          "question": "RV-15 error E04",
+          "expected": [
+            "rv-15-robot-vacuum#error-codes"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#error-codes",
+            "rv-15-robot-vacuum#dark-floors",
+            "rv-15-robot-vacuum#specifications",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "rv-15-robot-vacuum#maintenance"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t04",
+          "type": "code",
+          "question": "KT-450 E04 what now",
+          "expected": [
+            "kt-450-kettle#error-codes"
+          ],
+          "top_5": [
+            "kt-450-kettle#error-codes",
+            "kt-450-kettle#specifications",
+            "kt-450-kettle#setting-a-temperature",
+            "kt-450-kettle#keep-warm-mode",
+            "kt-450-kettle#descaling"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t05",
+          "type": "code",
+          "question": "AF-550 displays E06",
+          "expected": [
+            "af-550-air-fryer#error-codes"
+          ],
+          "top_5": [
+            "af-550-air-fryer#error-codes",
+            "af-550-air-fryer#specifications",
+            "af-550-air-fryer#white-smoke",
+            "af-550-air-fryer#cleaning-the-basket",
+            "af-550-air-fryer#cooking-times"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t06",
+          "type": "code",
+          "question": "Which products does KF-21 fit?",
+          "expected": [
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products"
+          ],
+          "top_5": [
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "kt-210-kettle#removing-limescale",
+            "kt-210-kettle#specifications",
+            "kt-450-kettle#specifications",
+            "international-orders#plugs-and-voltage"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t07",
+          "type": "code",
+          "question": "How much does an HF-200 cost?",
+          "expected": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "ap-200-air-purifier#replacing-the-filter",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "shipping#delivery-options-and-prices",
+            "ap-200-air-purifier#specifications"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t08",
+          "type": "code",
+          "question": "RR-15 price",
+          "expected": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "rv-15-robot-vacuum#maintenance",
+            "rv-15-robot-vacuum#specifications",
+            "shipping#delivery-options-and-prices",
+            "rv-15-robot-vacuum#connecting-to-wi-fi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t09",
+          "type": "code",
+          "question": "When should I replace the RB-15?",
+          "expected": [
+            "rv-15-robot-vacuum#maintenance"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#maintenance",
+            "ap-200-air-purifier#replacing-the-filter",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "rv-15-robot-vacuum#specifications"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t10",
+          "type": "code",
+          "question": "My kettle display says CAL",
+          "expected": [
+            "kt-450-kettle#descaling"
+          ],
+          "top_5": [
+            "kt-450-kettle#descaling",
+            "kt-450-kettle#specifications",
+            "kt-450-kettle#setting-a-temperature",
+            "kt-210-kettle#specifications",
+            "kt-210-kettle#kettle-turns-off-before-boiling"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t11",
+          "type": "code",
+          "question": "BS-60 what is it for",
+          "expected": [
+            "bl-600-blender#cleaning",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products"
+          ],
+          "top_5": [
+            "bl-600-blender#cleaning",
+            "repairs-and-spare-parts#spare-parts-for-kitchen-products",
+            "bl-600-blender#specifications",
+            "international-orders#plugs-and-voltage",
+            "af-550-air-fryer#cleaning-the-basket"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t12",
+          "type": "code",
+          "question": "Portafilter size on ES-700",
+          "expected": [
+            "es-700-espresso#specifications"
+          ],
+          "top_5": [
+            "es-700-espresso#specifications",
+            "es-900-espresso#specifications",
+            "es-700-espresso#making-espresso",
+            "es-700-espresso#descaling",
+            "es-700-espresso#error-codes"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t13",
+          "type": "keyword",
+          "question": "How much is Express delivery?",
+          "expected": [
+            "shipping#delivery-options-and-prices"
+          ],
+          "top_5": [
+            "shipping#delivery-options-and-prices",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "fernhill-plus#price-and-benefits",
+            "fernhill-plus#points",
+            "orders-and-payments#paying-in-instalments"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t14",
+          "type": "keyword",
+          "question": "What is the cut-off time for same-day packing?",
+          "expected": [
+            "shipping#order-cut-off-times"
+          ],
+          "top_5": [
+            "shipping#order-cut-off-times",
+            "damaged-or-missing-items#wrong-item-received",
+            "shipping#tracking-a-parcel",
+            "returns-and-refunds#return-window",
+            "shipping#missed-deliveries"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t15",
+          "type": "keyword",
+          "question": "Can I pay by bank transfer?",
+          "expected": [
+            "orders-and-payments#payment-methods"
+          ],
+          "top_5": [
+            "orders-and-payments#payment-methods",
+            "orders-and-payments#paying-in-instalments",
+            "orders-and-payments#when-you-are-charged",
+            "international-orders#international-returns",
+            "returns-and-refunds#exchanges"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t16",
+          "type": "keyword",
+          "question": "Can I use two discount codes on one order?",
+          "expected": [
+            "orders-and-payments#discount-codes"
+          ],
+          "top_5": [
+            "orders-and-payments#discount-codes",
+            "orders-and-payments#when-you-are-charged",
+            "orders-and-payments#price-matching",
+            "orders-and-payments#payment-methods",
+            "returns-and-refunds#exchanges"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t17",
+          "type": "keyword",
+          "question": "How long is the warranty on an air fryer?",
+          "expected": [
+            "warranty#warranty-length"
+          ],
+          "top_5": [
+            "warranty#warranty-length",
+            "af-550-air-fryer#cooking-times",
+            "repairs-and-spare-parts#repairing-it-yourself",
+            "af-550-air-fryer#specifications",
+            "af-550-air-fryer#cleaning-the-basket"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t18",
+          "type": "keyword",
+          "question": "Can I transfer the warranty to a new owner?",
+          "expected": [
+            "warranty#transferring-the-warranty"
+          ],
+          "top_5": [
+            "warranty#transferring-the-warranty",
+            "warranty#what-the-warranty-covers",
+            "warranty#making-a-warranty-claim",
+            "warranty#what-the-warranty-does-not-cover",
+            "repairs-and-spare-parts#repairing-it-yourself"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t19",
+          "type": "keyword",
+          "question": "How do I delete my account?",
+          "expected": [
+            "account-and-privacy#deleting-an-account"
+          ],
+          "top_5": [
+            "account-and-privacy#deleting-an-account",
+            "account-and-privacy#resetting-a-password",
+            "orders-and-payments#changing-or-cancelling-an-order",
+            "account-and-privacy#marketing-emails",
+            "fernhill-plus#renewal-and-cancellation"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t20",
+          "type": "keyword",
+          "question": "How much does Fernhill Plus cost?",
+          "expected": [
+            "fernhill-plus#price-and-benefits"
+          ],
+          "top_5": [
+            "fernhill-plus#price-and-benefits",
+            "returns-and-refunds#return-shipping-cost",
+            "fernhill-plus#points",
+            "repairs-and-spare-parts#out-of-warranty-repairs",
+            "fernhill-plus#renewal-and-cancellation"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t21",
+          "type": "keyword",
+          "question": "How often should I wash the vacuum pre-filter?",
+          "expected": [
+            "vc-320-cordless-vacuum#cleaning-the-filters"
+          ],
+          "top_5": [
+            "vc-320-cordless-vacuum#cleaning-the-filters",
+            "vc-320-cordless-vacuum#loss-of-suction",
+            "ap-200-air-purifier#replacing-the-filter",
+            "rv-15-robot-vacuum#maintenance",
+            "kt-210-kettle#removing-limescale"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t22",
+          "type": "keyword",
+          "question": "What room size does the air purifier cover?",
+          "expected": [
+            "ap-200-air-purifier#specifications"
+          ],
+          "top_5": [
+            "ap-200-air-purifier#specifications",
+            "ap-200-air-purifier#where-to-place-it",
+            "account-and-privacy#data-from-connected-products",
+            "ap-200-air-purifier#air-quality-light",
+            "ap-200-air-purifier#replacing-the-filter"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t23",
+          "type": "keyword",
+          "question": "How do I set no-go zones for the robot?",
+          "expected": [
+            "rv-15-robot-vacuum#no-go-zones-and-schedules"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "rv-15-robot-vacuum#dark-floors",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "rv-15-robot-vacuum#error-codes",
+            "account-and-privacy#data-from-connected-products"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t24",
+          "type": "keyword",
+          "question": "Which speed should I use for kneading dough?",
+          "expected": [
+            "sm-80-stand-mixer#kneading-dough"
+          ],
+          "top_5": [
+            "sm-80-stand-mixer#kneading-dough",
+            "sm-80-stand-mixer#specifications",
+            "es-700-espresso#making-espresso",
+            "sm-80-stand-mixer#oil-leaking-from-the-head",
+            "sm-80-stand-mixer#cleaning-attachments"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t25",
+          "type": "paraphrase",
+          "question": "The box was crushed and the glass inside is broken",
+          "expected": [
+            "damaged-or-missing-items#item-arrived-damaged"
+          ],
+          "top_5": [
+            "damaged-or-missing-items#parts-missing-from-the-box",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "damaged-or-missing-items#wrong-item-received",
+            "returns-and-refunds#condition-of-returned-items",
+            "returns-and-refunds#return-window"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t26",
+          "type": "paraphrase",
+          "question": "The app says my package got here but there is nothing on my porch",
+          "expected": [
+            "damaged-or-missing-items#parcel-marked-delivered-but-not-received"
+          ],
+          "top_5": [
+            "damaged-or-missing-items#parcel-marked-delivered-but-not-received",
+            "damaged-or-missing-items#parts-missing-from-the-box",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "rv-15-robot-vacuum#dark-floors",
+            "rv-15-robot-vacuum#connecting-to-wi-fi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t27",
+          "type": "paraphrase",
+          "question": "You sent me a toaster but I bought a blender",
+          "expected": [
+            "damaged-or-missing-items#wrong-item-received"
+          ],
+          "top_5": [
+            "warranty#warranty-length",
+            "bl-600-blender#motor-stops-while-blending",
+            "bl-600-blender#specifications",
+            "to-120-toaster#specifications",
+            "bl-600-blender#hot-liquids"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.07142857142857142,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t28",
+          "type": "paraphrase",
+          "question": "Nobody was home when the courier came. What happens to my stuff?",
+          "expected": [
+            "shipping#missed-deliveries"
+          ],
+          "top_5": [
+            "damaged-or-missing-items#item-arrived-damaged",
+            "damaged-or-missing-items#parcel-marked-delivered-but-not-received",
+            "shipping#missed-deliveries",
+            "shipping#splitting-an-order",
+            "shipping#tracking-a-parcel"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t29",
+          "type": "paraphrase",
+          "question": "Can I split the cost over a few weeks?",
+          "expected": [
+            "orders-and-payments#paying-in-instalments"
+          ],
+          "top_5": [
+            "shipping#splitting-an-order",
+            "orders-and-payments#price-matching",
+            "orders-and-payments#paying-in-instalments",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "repairs-and-spare-parts#out-of-warranty-repairs"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "id": "t30",
+          "type": "paraphrase",
+          "question": "It got cheaper a week after I bought it. Unfair!",
+          "expected": [
+            "orders-and-payments#price-matching"
+          ],
+          "top_5": [
+            "damaged-or-missing-items#item-arrived-damaged",
+            "orders-and-payments#paying-in-instalments",
+            "repairs-and-spare-parts#out-of-warranty-repairs",
+            "orders-and-payments#price-matching",
+            "damaged-or-missing-items#wrong-item-received"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "mrr": 0.25,
+          "ndcg@5": 0.43067655807339306
+        },
+        {
+          "id": "t31",
+          "type": "paraphrase",
+          "question": "Will your coffee machine work if I take it to London?",
+          "expected": [
+            "international-orders#plugs-and-voltage"
+          ],
+          "top_5": [
+            "es-700-espresso#making-espresso",
+            "es-900-espresso#making-espresso",
+            "es-700-espresso#first-use",
+            "es-900-espresso#steaming-milk",
+            "es-700-espresso#specifications"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.08333333333333333,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t32",
+          "type": "paraphrase",
+          "question": "How do I stop you sending me promotions?",
+          "expected": [
+            "account-and-privacy#marketing-emails"
+          ],
+          "top_5": [
+            "account-and-privacy#marketing-emails",
+            "orders-and-payments#changing-or-cancelling-an-order",
+            "damaged-or-missing-items#wrong-item-received",
+            "shipping#splitting-an-order",
+            "returns-and-refunds#exchanges"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t33",
+          "type": "paraphrase",
+          "question": "Does the robot upload a plan of my house to the internet?",
+          "expected": [
+            "account-and-privacy#data-from-connected-products"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "rv-15-robot-vacuum#dark-floors",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "account-and-privacy#data-from-connected-products",
+            "rv-15-robot-vacuum#specifications"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "mrr": 0.25,
+          "ndcg@5": 0.43067655807339306
+        },
+        {
+          "id": "t34",
+          "type": "paraphrase",
+          "question": "Water in my cheap kettle never gets hot enough, it clicks off early",
+          "expected": [
+            "kt-210-kettle#kettle-turns-off-before-boiling"
+          ],
+          "top_5": [
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "kt-210-kettle#boiling-water",
+            "kt-450-kettle#error-codes",
+            "kt-450-kettle#keep-warm-mode",
+            "kt-210-kettle#removing-limescale"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t35",
+          "type": "paraphrase",
+          "question": "How do I get white crusty stuff out of the KT-210?",
+          "expected": [
+            "kt-210-kettle#removing-limescale"
+          ],
+          "top_5": [
+            "kt-210-kettle#removing-limescale",
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "kt-210-kettle#boiling-water",
+            "kt-210-kettle#specifications",
+            "kt-450-kettle#descaling"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t36",
+          "type": "paraphrase",
+          "question": "My cordless cleaner barely picks anything up any more",
+          "expected": [
+            "vc-320-cordless-vacuum#loss-of-suction"
+          ],
+          "top_5": [
+            "vc-320-cordless-vacuum#cleaning-the-filters",
+            "vc-320-cordless-vacuum#loss-of-suction",
+            "vc-320-cordless-vacuum#specifications",
+            "vc-320-cordless-vacuum#battery-life-and-charging",
+            "vc-320-cordless-vacuum#indicator-lights"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "id": "t37",
+          "type": "paraphrase",
+          "question": "The robot refuses to go onto my black rug",
+          "expected": [
+            "rv-15-robot-vacuum#dark-floors"
+          ],
+          "top_5": [
+            "rv-15-robot-vacuum#dark-floors",
+            "rv-15-robot-vacuum#error-codes",
+            "rv-15-robot-vacuum#no-go-zones-and-schedules",
+            "rv-15-robot-vacuum#connecting-to-wi-fi",
+            "account-and-privacy#data-from-connected-products"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t38",
+          "type": "paraphrase",
+          "question": "Smoothie maker cut out halfway and won't restart",
+          "expected": [
+            "bl-600-blender#motor-stops-while-blending"
+          ],
+          "top_5": [
+            "bl-600-blender#motor-stops-while-blending",
+            "bl-600-blender#cleaning",
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "to-120-toaster#browning-uneven",
+            "kt-210-kettle#removing-limescale"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t39",
+          "type": "paraphrase",
+          "question": "Is it safe to puree boiling soup?",
+          "expected": [
+            "bl-600-blender#hot-liquids"
+          ],
+          "top_5": [
+            "bl-600-blender#hot-liquids",
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "af-550-air-fryer#cleaning-the-basket",
+            "kt-210-kettle#boiling-water",
+            "sm-80-stand-mixer#cleaning-attachments"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t40",
+          "type": "paraphrase",
+          "question": "Greasy fumes appear when I cook bacon",
+          "expected": [
+            "af-550-air-fryer#white-smoke"
+          ],
+          "top_5": [
+            "af-550-air-fryer#white-smoke",
+            "vc-320-cordless-vacuum#indicator-lights",
+            "returns-and-refunds#refund-timing",
+            "af-550-air-fryer#cleaning-the-basket",
+            "kt-450-kettle#descaling"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t41",
+          "type": "paraphrase",
+          "question": "There is a brown greasy liquid dripping from the mixer",
+          "expected": [
+            "sm-80-stand-mixer#oil-leaking-from-the-head"
+          ],
+          "top_5": [
+            "sm-80-stand-mixer#oil-leaking-from-the-head",
+            "af-550-air-fryer#white-smoke",
+            "bl-600-blender#hot-liquids",
+            "sm-80-stand-mixer#cleaning-attachments",
+            "sm-80-stand-mixer#specifications"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t42",
+          "type": "paraphrase",
+          "question": "A slice is jammed, can I pull it out with a fork?",
+          "expected": [
+            "to-120-toaster#bread-stuck-in-the-slot"
+          ],
+          "top_5": [
+            "to-120-toaster#bread-stuck-in-the-slot",
+            "to-120-toaster#emptying-crumbs",
+            "to-120-toaster#browning-uneven",
+            "es-900-espresso#error-codes",
+            "to-120-toaster#specifications"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t43",
+          "type": "multi",
+          "question": "I want to send back an ES-900 because I changed my mind. How long do I have and what will postage cost me?",
+          "expected": [
+            "returns-and-refunds#return-window",
+            "returns-and-refunds#return-shipping-cost"
+          ],
+          "top_5": [
+            "international-orders#international-returns",
+            "es-900-espresso#backflushing-and-descaling",
+            "damaged-or-missing-items#item-arrived-damaged",
+            "es-900-espresso#specifications",
+            "damaged-or-missing-items#wrong-item-received"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.16666666666666666,
+          "ndcg@5": 0.0
+        },
+        {
+          "id": "t44",
+          "type": "multi",
+          "question": "My HF-200 filter is due. How often should it be changed and what does a new one cost?",
+          "expected": [
+            "ap-200-air-purifier#replacing-the-filter",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "ap-200-air-purifier#replacing-the-filter",
+            "ap-200-air-purifier#unusual-smell",
+            "vc-320-cordless-vacuum#cleaning-the-filters",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "kt-210-kettle#removing-limescale"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.8772153153380493
+        },
+        {
+          "id": "t45",
+          "type": "multi",
+          "question": "Can I steam milk while brewing on the ES-700, and what about the ES-900?",
+          "expected": [
+            "es-700-espresso#steaming-milk",
+            "es-900-espresso#steaming-milk"
+          ],
+          "top_5": [
+            "es-700-espresso#steaming-milk",
+            "es-900-espresso#steaming-milk",
+            "es-900-espresso#specifications",
+            "es-700-espresso#first-use",
+            "es-900-espresso#making-espresso"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t46",
+          "type": "multi",
+          "question": "Can I use vinegar to descale the KT-210 and the KT-450?",
+          "expected": [
+            "kt-210-kettle#removing-limescale",
+            "kt-450-kettle#descaling"
+          ],
+          "top_5": [
+            "kt-450-kettle#descaling",
+            "kt-210-kettle#removing-limescale",
+            "es-900-espresso#backflushing-and-descaling",
+            "kt-210-kettle#kettle-turns-off-before-boiling",
+            "kt-450-kettle#specifications"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "t47",
+          "type": "multi",
+          "question": "The VC-320 light is steady red. What does that mean and how much is the part?",
+          "expected": [
+            "vc-320-cordless-vacuum#indicator-lights",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products"
+          ],
+          "top_5": [
+            "vc-320-cordless-vacuum#indicator-lights",
+            "vc-320-cordless-vacuum#specifications",
+            "vc-320-cordless-vacuum#battery-life-and-charging",
+            "repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products",
+            "vc-320-cordless-vacuum#cleaning-the-filters"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.8772153153380493
+        },
+        {
+          "id": "t48",
+          "type": "multi",
+          "question": "I live in Ireland. Who pays customs fees, and do I get a free label if I return my order?",
+          "expected": [
+            "international-orders#customs-and-import-taxes",
+            "international-orders#international-returns"
+          ],
+          "top_5": [
+            "international-orders#customs-and-import-taxes",
+            "international-orders#international-returns",
+            "returns-and-refunds#how-to-start-a-return",
+            "returns-and-refunds#exchanges",
+            "returns-and-refunds#return-shipping-cost"
+          ],
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      ]
+    }
+  },
+  "refusal": {
+    "answerable_kept": [
+      47,
+      48
+    ],
+    "unanswerable_refused": [
+      1,
+      12
+    ],
+    "detail": [
+      {
+        "id": "t01",
+        "answerable": true,
+        "best_score": 5.517,
+        "best_similarity": 0.687,
+        "covered": true
+      },
+      {
+        "id": "t02",
+        "answerable": true,
+        "best_score": 5.243,
+        "best_similarity": 0.66,
+        "covered": true
+      },
+      {
+        "id": "t03",
+        "answerable": true,
+        "best_score": 7.23,
+        "best_similarity": 0.693,
+        "covered": true
+      },
+      {
+        "id": "t04",
+        "answerable": true,
+        "best_score": 4.421,
+        "best_similarity": 0.717,
+        "covered": true
+      },
+      {
+        "id": "t05",
+        "answerable": true,
+        "best_score": 5.0,
+        "best_similarity": 0.713,
+        "covered": true
+      },
+      {
+        "id": "t06",
+        "answerable": true,
+        "best_score": 2.4,
+        "best_similarity": 0.57,
+        "covered": true
+      },
+      {
+        "id": "t07",
+        "answerable": true,
+        "best_score": 2.14,
+        "best_similarity": 0.634,
+        "covered": true
+      },
+      {
+        "id": "t08",
+        "answerable": true,
+        "best_score": 3.486,
+        "best_similarity": 0.663,
+        "covered": true
+      },
+      {
+        "id": "t09",
+        "answerable": true,
+        "best_score": 4.547,
+        "best_similarity": 0.696,
+        "covered": true
+      },
+      {
+        "id": "t10",
+        "answerable": true,
+        "best_score": 6.226,
+        "best_similarity": 0.71,
+        "covered": true
+      },
+      {
+        "id": "t11",
+        "answerable": true,
+        "best_score": -0.005,
+        "best_similarity": 0.561,
+        "covered": true
+      },
+      {
+        "id": "t12",
+        "answerable": true,
+        "best_score": 8.426,
+        "best_similarity": 0.786,
+        "covered": true
+      },
+      {
+        "id": "t13",
+        "answerable": true,
+        "best_score": 5.017,
+        "best_similarity": 0.731,
+        "covered": true
+      },
+      {
+        "id": "t14",
+        "answerable": true,
+        "best_score": 6.137,
+        "best_similarity": 0.748,
+        "covered": true
+      },
+      {
+        "id": "t15",
+        "answerable": true,
+        "best_score": 0.474,
+        "best_similarity": 0.668,
+        "covered": true
+      },
+      {
+        "id": "t16",
+        "answerable": true,
+        "best_score": 9.497,
+        "best_similarity": 0.869,
+        "covered": true
+      },
+      {
+        "id": "t17",
+        "answerable": true,
+        "best_score": 6.094,
+        "best_similarity": 0.805,
+        "covered": true
+      },
+      {
+        "id": "t18",
+        "answerable": true,
+        "best_score": 8.759,
+        "best_similarity": 0.842,
+        "covered": true
+      },
+      {
+        "id": "t19",
+        "answerable": true,
+        "best_score": 6.363,
+        "best_similarity": 0.722,
+        "covered": true
+      },
+      {
+        "id": "t20",
+        "answerable": true,
+        "best_score": 9.893,
+        "best_similarity": 0.887,
+        "covered": true
+      },
+      {
+        "id": "t21",
+        "answerable": true,
+        "best_score": 7.7,
+        "best_similarity": 0.831,
+        "covered": true
+      },
+      {
+        "id": "t22",
+        "answerable": true,
+        "best_score": 4.708,
+        "best_similarity": 0.758,
+        "covered": true
+      },
+      {
+        "id": "t23",
+        "answerable": true,
+        "best_score": 6.592,
+        "best_similarity": 0.702,
+        "covered": true
+      },
+      {
+        "id": "t24",
+        "answerable": true,
+        "best_score": 7.65,
+        "best_similarity": 0.805,
+        "covered": true
+      },
+      {
+        "id": "t25",
+        "answerable": true,
+        "best_score": -10.526,
+        "best_similarity": 0.618,
+        "covered": true
+      },
+      {
+        "id": "t26",
+        "answerable": true,
+        "best_score": -10.937,
+        "best_similarity": 0.628,
+        "covered": true
+      },
+      {
+        "id": "t27",
+        "answerable": true,
+        "best_score": -5.491,
+        "best_similarity": 0.639,
+        "covered": true
+      },
+      {
+        "id": "t28",
+        "answerable": true,
+        "best_score": -8.852,
+        "best_similarity": 0.636,
+        "covered": true
+      },
+      {
+        "id": "t29",
+        "answerable": true,
+        "best_score": -7.25,
+        "best_similarity": 0.64,
+        "covered": true
+      },
+      {
+        "id": "t30",
+        "answerable": true,
+        "best_score": -10.493,
+        "best_similarity": 0.657,
+        "covered": true
+      },
+      {
+        "id": "t31",
+        "answerable": true,
+        "best_score": -8.691,
+        "best_similarity": 0.573,
+        "covered": false
+      },
+      {
+        "id": "t32",
+        "answerable": true,
+        "best_score": -0.615,
+        "best_similarity": 0.661,
+        "covered": true
+      },
+      {
+        "id": "t33",
+        "answerable": true,
+        "best_score": -9.224,
+        "best_similarity": 0.586,
+        "covered": true
+      },
+      {
+        "id": "t34",
+        "answerable": true,
+        "best_score": -0.441,
+        "best_similarity": 0.761,
+        "covered": true
+      },
+      {
+        "id": "t35",
+        "answerable": true,
+        "best_score": 0.216,
+        "best_similarity": 0.634,
+        "covered": true
+      },
+      {
+        "id": "t36",
+        "answerable": true,
+        "best_score": -4.463,
+        "best_similarity": 0.635,
+        "covered": true
+      },
+      {
+        "id": "t37",
+        "answerable": true,
+        "best_score": 3.73,
+        "best_similarity": 0.703,
+        "covered": true
+      },
+      {
+        "id": "t38",
+        "answerable": true,
+        "best_score": -7.381,
+        "best_similarity": 0.655,
+        "covered": true
+      },
+      {
+        "id": "t39",
+        "answerable": true,
+        "best_score": -8.216,
+        "best_similarity": 0.622,
+        "covered": true
+      },
+      {
+        "id": "t40",
+        "answerable": true,
+        "best_score": -6.92,
+        "best_similarity": 0.683,
+        "covered": true
+      },
+      {
+        "id": "t41",
+        "answerable": true,
+        "best_score": -1.834,
+        "best_similarity": 0.721,
+        "covered": true
+      },
+      {
+        "id": "t42",
+        "answerable": true,
+        "best_score": -3.052,
+        "best_similarity": 0.684,
+        "covered": true
+      },
+      {
+        "id": "t43",
+        "answerable": true,
+        "best_score": -3.818,
+        "best_similarity": 0.69,
+        "covered": true
+      },
+      {
+        "id": "t44",
+        "answerable": true,
+        "best_score": 4.636,
+        "best_similarity": 0.821,
+        "covered": true
+      },
+      {
+        "id": "t45",
+        "answerable": true,
+        "best_score": 6.997,
+        "best_similarity": 0.782,
+        "covered": true
+      },
+      {
+        "id": "t46",
+        "answerable": true,
+        "best_score": 5.449,
+        "best_similarity": 0.681,
+        "covered": true
+      },
+      {
+        "id": "t47",
+        "answerable": true,
+        "best_score": 5.464,
+        "best_similarity": 0.731,
+        "covered": true
+      },
+      {
+        "id": "t48",
+        "answerable": true,
+        "best_score": -1.167,
+        "best_similarity": 0.749,
+        "covered": true
+      },
+      {
+        "id": "t49",
+        "answerable": false,
+        "best_score": -8.92,
+        "best_similarity": 0.581,
+        "covered": true
+      },
+      {
+        "id": "t50",
+        "answerable": false,
+        "best_score": -4.323,
+        "best_similarity": 0.613,
+        "covered": true
+      },
+      {
+        "id": "t51",
+        "answerable": false,
+        "best_score": 5.365,
+        "best_similarity": 0.683,
+        "covered": true
+      },
+      {
+        "id": "t52",
+        "answerable": false,
+        "best_score": 0.854,
+        "best_similarity": 0.709,
+        "covered": true
+      },
+      {
+        "id": "t53",
+        "answerable": false,
+        "best_score": -2.125,
+        "best_similarity": 0.619,
+        "covered": true
+      },
+      {
+        "id": "t54",
+        "answerable": false,
+        "best_score": -11.098,
+        "best_similarity": 0.501,
+        "covered": false
+      },
+      {
+        "id": "t55",
+        "answerable": false,
+        "best_score": -4.804,
+        "best_similarity": 0.578,
+        "covered": true
+      },
+      {
+        "id": "t56",
+        "answerable": false,
+        "best_score": -11.08,
+        "best_similarity": 0.599,
+        "covered": true
+      },
+      {
+        "id": "t57",
+        "answerable": false,
+        "best_score": 2.137,
+        "best_similarity": 0.768,
+        "covered": true
+      },
+      {
+        "id": "t58",
+        "answerable": false,
+        "best_score": -5.459,
+        "best_similarity": 0.675,
+        "covered": true
+      },
+      {
+        "id": "t59",
+        "answerable": false,
+        "best_score": -6.014,
+        "best_similarity": 0.62,
+        "covered": true
+      },
+      {
+        "id": "t60",
+        "answerable": false,
+        "best_score": -3.931,
+        "best_similarity": 0.685,
+        "covered": true
+      }
+    ]
+  }
+}

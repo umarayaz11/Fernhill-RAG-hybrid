@@ -1,0 +1,61 @@
+# Development set. Use it for tuning. Never report these scores as results.
+# type:    code = product, part or error code; keyword = shares words with the source;
+#          paraphrase = avoids the source's words; multi = needs two sections;
+#          unanswerable = the documents do not contain the answer
+# sources: section ids that contain the answer
+# facts:   every line must appear in a correct answer; "|" separates accepted forms
+
+- {id: d01, type: keyword, question: "How many days do I have to return something?", sources: [returns-and-refunds#return-window], facts: ["45 days|45-day"]}
+- {id: d02, type: paraphrase, question: "Do I get my money back quickly after sending something back?", sources: [returns-and-refunds#refund-timing], facts: ["3 business days", "5 to 7|5-7|5–7"]}
+- {id: d03, type: code, question: "What does E05 mean on the RV-15?", sources: [rv-15-robot-vacuum#error-codes], facts: ["cliff sensor"]}
+- {id: d04, type: code, question: "Price of part EG-54?", sources: [repairs-and-spare-parts#spare-parts-for-kitchen-products], facts: ["$11"]}
+- {id: d05, type: paraphrase, question: "My coffee comes out way too fast on the small espresso machine", sources: [es-700-espresso#making-espresso], facts: ["finer"]}
+- {id: d06, type: keyword, question: "How long does the VC-320 battery last in Boost mode?", sources: [vc-320-cordless-vacuum#battery-life-and-charging], facts: ["9 minutes|9 min"]}
+- {id: d07, type: paraphrase, question: "Can I send a parcel to my cousin on a US army base overseas?", sources: [shipping#po-boxes-and-military-addresses], facts: ["standard", "20 business days"]}
+- {id: d08, type: paraphrase, question: "I typed the wrong street, can I still fix it?", sources: [orders-and-payments#changing-or-cancelling-an-order], facts: ["60 minutes|one hour|an hour|1 hour"]}
+- {id: d09, type: multi, question: "How much is a new battery for the VC-320 and can I fit it myself?", sources: [repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products, repairs-and-spare-parts#repairing-it-yourself], facts: ["$69", "yes|yourself"]}
+- {id: d10, type: keyword, question: "What temperature should chicken reach in the air fryer?", sources: [af-550-air-fryer#cooking-times], facts: ["74"]}
+- {id: d11, type: paraphrase, question: "The bread machine thing burns only one side of my toast", sources: [to-120-toaster#browning-uneven], facts: ["bagel"]}
+- {id: d12, type: code, question: "KT-450 shows E02", sources: [kt-450-kettle#error-codes], facts: ["overheat", "20 minutes|20 min"]}
+- {id: d13, type: keyword, question: "How do I earn points with Fernhill Plus?", sources: [fernhill-plus#points], facts: ["1 point|one point", "dollar|$1"]}
+- {id: d14, type: paraphrase, question: "Is it OK to use your kettle in our staff room at work?", sources: [warranty#what-the-warranty-does-not-cover], facts: ["not cover|isn't cover|void|excluded"]}
+- {id: d15, type: keyword, question: "How do I reset my password?", sources: [account-and-privacy#resetting-a-password], facts: ["forgot password"]}
+- {id: d16, type: paraphrase, question: "The purifier stinks like something sour", sources: [ap-200-air-purifier#unusual-smell], facts: ["damp|wet", "replac"]}
+- {id: d17, type: keyword, question: "How much ice can I put in the blender?", sources: [bl-600-blender#crushing-ice], facts: ["300 g|300g|300 grams"]}
+- {id: d18, type: multi, question: "My ES-900 shows E07 after two years. What should I do and is it still under warranty?", sources: [es-900-espresso#error-codes, warranty#warranty-length], facts: ["contact support|support", "3 years|3-year|three years"]}
+- {id: d19, type: paraphrase, question: "Dough hook keeps scraping the bottom", sources: [sm-80-stand-mixer#beater-touches-the-bowl], facts: ["screw", "quarter"]}
+- {id: d20, type: keyword, question: "Which countries do you ship to?", sources: [international-orders#countries-we-ship-to], facts: ["canada", "australia", "ireland"]}
+- {id: d21, type: unanswerable, question: "Do you sell gas barbecues?", sources: [], facts: []}
+- {id: d22, type: unanswerable, question: "What is the phone number of your Chicago shop?", sources: [], facts: []}
+- {id: d23, type: unanswerable, question: "Does the ES-900 have a mobile app?", sources: [], facts: []}
+- {id: d24, type: unanswerable, question: "What does error E11 mean on the AF-550?", sources: [], facts: []}
+- {id: d25, type: unanswerable, question: "Who won the football world cup in 2018?", sources: [], facts: []}
+- {id: d26, type: unanswerable, question: "How do I write a for loop in Python?", sources: [], facts: []}
+- {id: d27, type: unanswerable, question: "Are you hiring customer support agents?", sources: [], facts: []}
+- {id: d28, type: unanswerable, question: "Is the SM-80 available in red?", sources: [], facts: []}
+
+# Added after the first development run, to make tuning less noisy. Still development only.
+- {id: d29, type: paraphrase, question: "How long before my money shows up on my bank statement?", sources: [returns-and-refunds#refund-timing], facts: ["5 to 7|5-7|5–7"]}
+- {id: d30, type: paraphrase, question: "I want the same mixer in blue instead, can you swap it?", sources: [returns-and-refunds#exchanges], facts: ["return", "new order"]}
+- {id: d31, type: paraphrase, question: "Half of what I bought turned up, where is the rest?", sources: [shipping#splitting-an-order], facts: ["out of stock"]}
+- {id: d32, type: paraphrase, question: "One of the attachments wasn't in the packaging", sources: [damaged-or-missing-items#parts-missing-from-the-box], facts: ["2 business days", "free"]}
+- {id: d33, type: paraphrase, question: "Why have you taken money from me twice?", sources: [orders-and-payments#when-you-are-charged], facts: ["two parcels|two charges|2 parcels"]}
+- {id: d34, type: paraphrase, question: "Can I get rid of my broken old microwave through you?", sources: [repairs-and-spare-parts#recycling-old-products], facts: ["checkout"]}
+- {id: d35, type: paraphrase, question: "How do I make the kettle show Fahrenheit?", sources: [kt-450-kettle#setting-a-temperature], facts: ["3 seconds"]}
+- {id: d36, type: paraphrase, question: "Milk frothing on the compact coffee maker", sources: [es-700-espresso#steaming-milk], facts: ["steam button", "brew first"]}
+- {id: d37, type: paraphrase, question: "Robot won't join my home network", sources: [rv-15-robot-vacuum#connecting-to-wi-fi], facts: ["2.4"]}
+- {id: d38, type: paraphrase, question: "Where in the room is best for the purifier if I sneeze at night?", sources: [ap-200-air-purifier#where-to-place-it], facts: ["bedroom"]}
+- {id: d39, type: paraphrase, question: "Liquid seeps out from under the blender jug", sources: [bl-600-blender#cleaning], facts: ["seal|BS-60"]}
+- {id: d40, type: paraphrase, question: "Can I put the fryer drawer in the dishwasher?", sources: [af-550-air-fryer#cleaning-the-basket], facts: ["yes|dishwasher safe", "hand"]}
+- {id: d41, type: paraphrase, question: "I'm leaving the vacuum unused all winter, how should I keep it?", sources: [vc-320-cordless-vacuum#battery-life-and-charging], facts: ["half"]}
+- {id: d42, type: code, question: "E03 on ES-700", sources: [es-700-espresso#error-codes], facts: ["pump", "descale"]}
+- {id: d43, type: code, question: "What is VF-32?", sources: [vc-320-cordless-vacuum#cleaning-the-filters, repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products], facts: ["pre-filter|prefilter"]}
+- {id: d44, type: code, question: "RV-15 E09 fix", sources: [rv-15-robot-vacuum#error-codes], facts: ["dock", "1 metre|1 meter|1 m"]}
+- {id: d45, type: code, question: "ES-900 weight", sources: [es-900-espresso#specifications], facts: ["21"]}
+- {id: d46, type: code, question: "CT-12 cost", sources: [repairs-and-spare-parts#spare-parts-for-kitchen-products], facts: ["$9"]}
+- {id: d47, type: code, question: "AF-550 E01", sources: [af-550-air-fryer#error-codes], facts: ["basket", "click"]}
+- {id: d48, type: keyword, question: "What does the warranty cover?", sources: [warranty#what-the-warranty-covers], facts: ["defects", "home"]}
+- {id: d49, type: keyword, question: "How do I cancel my Fernhill Plus renewal?", sources: [fernhill-plus#renewal-and-cancellation], facts: ["account settings"]}
+- {id: d50, type: keyword, question: "How do I set the beans grinder on the ES-900?", sources: [es-900-espresso#grinder], facts: ["12", "running"]}
+- {id: d51, type: multi, question: "How do I send a warranty claim and how fast do you repair things outside warranty?", sources: [warranty#making-a-warranty-claim, repairs-and-spare-parts#out-of-warranty-repairs], facts: ["serial number", "10 business days"]}
+- {id: d52, type: multi, question: "What is the E04 fault on the ES-700 compared with the RV-15?", sources: [es-700-espresso#error-codes, rv-15-robot-vacuum#error-codes], facts: ["overheat", "wheel"]}

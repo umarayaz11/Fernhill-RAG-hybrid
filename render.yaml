@@ -1,0 +1,19 @@
+# Render blueprint: in Render choose New, then Blueprint, and select this repository.
+services:
+  - type: web
+    name: fernhill-help
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: TRUST_PROXY
+        value: "true"
+      - key: LLM_DAILY_LIMIT
+        value: "200"
+      # Render asks for these three during setup, so they never enter the repository.
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false

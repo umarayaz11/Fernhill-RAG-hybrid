@@ -1,0 +1,72 @@
+# Test set. Reported scores come from here. Do not tune against it.
+# See dev.yaml for what each field means.
+
+# Product, part and error codes
+- {id: t01, type: code, question: "What does E04 mean on the ES-700?", sources: [es-700-espresso#error-codes], facts: ["overheat", "30 minutes|30 min"]}
+- {id: t02, type: code, question: "What does E04 mean on the ES-900?", sources: [es-900-espresso#error-codes], facts: ["steam boiler"]}
+- {id: t03, type: code, question: "RV-15 error E04", sources: [rv-15-robot-vacuum#error-codes], facts: ["wheel"]}
+- {id: t04, type: code, question: "KT-450 E04 what now", sources: [kt-450-kettle#error-codes], facts: ["sensor", "5 minutes|5 min"]}
+- {id: t05, type: code, question: "AF-550 displays E06", sources: [af-550-air-fryer#error-codes], facts: ["fan", "vent"]}
+- {id: t06, type: code, question: "Which products does KF-21 fit?", sources: [repairs-and-spare-parts#spare-parts-for-kitchen-products], facts: ["KT-210", "KT-450"]}
+- {id: t07, type: code, question: "How much does an HF-200 cost?", sources: [repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products], facts: ["$45"]}
+- {id: t08, type: code, question: "RR-15 price", sources: [repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products], facts: ["$24"]}
+- {id: t09, type: code, question: "When should I replace the RB-15?", sources: [rv-15-robot-vacuum#maintenance], facts: ["4 months|four months"]}
+- {id: t10, type: code, question: "My kettle display says CAL", sources: [kt-450-kettle#descaling], facts: ["descal", "citric acid"]}
+- {id: t11, type: code, question: "BS-60 what is it for", sources: [bl-600-blender#cleaning, repairs-and-spare-parts#spare-parts-for-kitchen-products], facts: ["seal"]}
+- {id: t12, type: code, question: "Portafilter size on ES-700", sources: [es-700-espresso#specifications], facts: ["54 mm|54mm"]}
+
+# Questions that share words with the source
+- {id: t13, type: keyword, question: "How much is Express delivery?", sources: [shipping#delivery-options-and-prices], facts: ["$14.95"]}
+- {id: t14, type: keyword, question: "What is the cut-off time for same-day packing?", sources: [shipping#order-cut-off-times], facts: ["2 pm|2pm|2:00", "eastern"]}
+- {id: t15, type: keyword, question: "Can I pay by bank transfer?", sources: [orders-and-payments#payment-methods], facts: ["no|not accept|don't accept"]}
+- {id: t16, type: keyword, question: "Can I use two discount codes on one order?", sources: [orders-and-payments#discount-codes], facts: ["one"]}
+- {id: t17, type: keyword, question: "How long is the warranty on an air fryer?", sources: [warranty#warranty-length], facts: ["3 years|3-year|three years"]}
+- {id: t18, type: keyword, question: "Can I transfer the warranty to a new owner?", sources: [warranty#transferring-the-warranty], facts: ["yes|passes|transfer", "receipt"]}
+- {id: t19, type: keyword, question: "How do I delete my account?", sources: [account-and-privacy#deleting-an-account], facts: ["account settings", "30 days"]}
+- {id: t20, type: keyword, question: "How much does Fernhill Plus cost?", sources: [fernhill-plus#price-and-benefits], facts: ["$39"]}
+- {id: t21, type: keyword, question: "How often should I wash the vacuum pre-filter?", sources: [vc-320-cordless-vacuum#cleaning-the-filters], facts: ["month"]}
+- {id: t22, type: keyword, question: "What room size does the air purifier cover?", sources: [ap-200-air-purifier#specifications], facts: ["38"]}
+- {id: t23, type: keyword, question: "How do I set no-go zones for the robot?", sources: [rv-15-robot-vacuum#no-go-zones-and-schedules], facts: ["rectangle", "map"]}
+- {id: t24, type: keyword, question: "Which speed should I use for kneading dough?", sources: [sm-80-stand-mixer#kneading-dough], facts: ["speed 2|speed two"]}
+
+# Questions that avoid the source's words
+- {id: t25, type: paraphrase, question: "The box was crushed and the glass inside is broken", sources: [damaged-or-missing-items#item-arrived-damaged], facts: ["7 days", "photo"]}
+- {id: t26, type: paraphrase, question: "The app says my package got here but there is nothing on my porch", sources: [damaged-or-missing-items#parcel-marked-delivered-but-not-received], facts: ["48 hours", "14 days"]}
+- {id: t27, type: paraphrase, question: "You sent me a toaster but I bought a blender", sources: [damaged-or-missing-items#wrong-item-received], facts: ["photo", "label"]}
+- {id: t28, type: paraphrase, question: "Nobody was home when the courier came. What happens to my stuff?", sources: [shipping#missed-deliveries], facts: ["7 days", "collection point|pickup|pick-up"]}
+- {id: t29, type: paraphrase, question: "Can I split the cost over a few weeks?", sources: [orders-and-payments#paying-in-instalments], facts: ["4", "paypal"]}
+- {id: t30, type: paraphrase, question: "It got cheaper a week after I bought it. Unfair!", sources: [orders-and-payments#price-matching], facts: ["14 days", "difference"]}
+- {id: t31, type: paraphrase, question: "Will your coffee machine work if I take it to London?", sources: [international-orders#plugs-and-voltage], facts: ["120", "adapter|converter"]}
+- {id: t32, type: paraphrase, question: "How do I stop you sending me promotions?", sources: [account-and-privacy#marketing-emails], facts: ["unsubscribe"]}
+- {id: t33, type: paraphrase, question: "Does the robot upload a plan of my house to the internet?", sources: [account-and-privacy#data-from-connected-products], facts: ["on the device|on-device|not on our servers|stored locally"]}
+- {id: t34, type: paraphrase, question: "Water in my cheap kettle never gets hot enough, it clicks off early", sources: [kt-210-kettle#kettle-turns-off-before-boiling], facts: ["descale|scale", "lid"]}
+- {id: t35, type: paraphrase, question: "How do I get white crusty stuff out of the KT-210?", sources: [kt-210-kettle#removing-limescale], facts: ["vinegar", "20 minutes|20 min"]}
+- {id: t36, type: paraphrase, question: "My cordless cleaner barely picks anything up any more", sources: [vc-320-cordless-vacuum#loss-of-suction], facts: ["bin", "filter"]}
+- {id: t37, type: paraphrase, question: "The robot refuses to go onto my black rug", sources: [rv-15-robot-vacuum#dark-floors], facts: ["dark floor mode"]}
+- {id: t38, type: paraphrase, question: "Smoothie maker cut out halfway and won't restart", sources: [bl-600-blender#motor-stops-while-blending], facts: ["30 minutes|30 min", "reset"]}
+- {id: t39, type: paraphrase, question: "Is it safe to puree boiling soup?", sources: [bl-600-blender#hot-liquids], facts: ["10 minutes|10 min", "1 litre|1 liter|1 l"]}
+- {id: t40, type: paraphrase, question: "Greasy fumes appear when I cook bacon", sources: [af-550-air-fryer#white-smoke], facts: ["fat|grease", "water"]}
+- {id: t41, type: paraphrase, question: "There is a brown greasy liquid dripping from the mixer", sources: [sm-80-stand-mixer#oil-leaking-from-the-head], facts: ["speed 6", "2 minutes|2 min"]}
+- {id: t42, type: paraphrase, question: "A slice is jammed, can I pull it out with a fork?", sources: [to-120-toaster#bread-stuck-in-the-slot], facts: ["unplug", "never|not|no"]}
+
+# Questions that need two sections
+- {id: t43, type: multi, question: "I want to send back an ES-900 because I changed my mind. How long do I have and what will postage cost me?", sources: [returns-and-refunds#return-window, returns-and-refunds#return-shipping-cost], facts: ["45 days|45-day", "$24"]}
+- {id: t44, type: multi, question: "My HF-200 filter is due. How often should it be changed and what does a new one cost?", sources: [ap-200-air-purifier#replacing-the-filter, repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products], facts: ["12 months", "$45"]}
+- {id: t45, type: multi, question: "Can I steam milk while brewing on the ES-700, and what about the ES-900?", sources: [es-700-espresso#steaming-milk, es-900-espresso#steaming-milk], facts: ["ES-700", "ES-900", "first|one heater|cannot|can't|no"]}
+- {id: t46, type: multi, question: "Can I use vinegar to descale the KT-210 and the KT-450?", sources: [kt-210-kettle#removing-limescale, kt-450-kettle#descaling], facts: ["vinegar", "citric acid|damages|not use vinegar"]}
+- {id: t47, type: multi, question: "The VC-320 light is steady red. What does that mean and how much is the part?", sources: [vc-320-cordless-vacuum#indicator-lights, repairs-and-spare-parts#spare-parts-for-floor-care-and-air-products], facts: ["replace", "$69"]}
+- {id: t48, type: multi, question: "I live in Ireland. Who pays customs fees, and do I get a free label if I return my order?", sources: [international-orders#customs-and-import-taxes, international-orders#international-returns], facts: ["on delivery|carrier", "no|not provide|don't provide"]}
+
+# The documents do not contain the answer
+- {id: t49, type: unanswerable, question: "Do you sell washing machines?", sources: [], facts: []}
+- {id: t50, type: unanswerable, question: "What are your store opening hours on Sunday?", sources: [], facts: []}
+- {id: t51, type: unanswerable, question: "What does error E08 mean on the RV-15?", sources: [], facts: []}
+- {id: t52, type: unanswerable, question: "Is the BL-600 made in Germany?", sources: [], facts: []}
+- {id: t53, type: unanswerable, question: "Can the AP-200 connect to Alexa?", sources: [], facts: []}
+- {id: t54, type: unanswerable, question: "What is the weather in Boston tomorrow?", sources: [], facts: []}
+- {id: t55, type: unanswerable, question: "Who is the CEO of Fernhill Home?", sources: [], facts: []}
+- {id: t56, type: unanswerable, question: "Give me a recipe for banana bread", sources: [], facts: []}
+- {id: t57, type: unanswerable, question: "How many watts does the VC-320 use?", sources: [], facts: []}
+- {id: t58, type: unanswerable, question: "Do you offer student discounts?", sources: [], facts: []}
+- {id: t59, type: unanswerable, question: "How do I change the oil in my car?", sources: [], facts: []}
+- {id: t60, type: unanswerable, question: "Can I buy an extended warranty?", sources: [], facts: []}
