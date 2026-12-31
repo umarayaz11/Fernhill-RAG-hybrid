@@ -136,8 +136,8 @@ Not scored yet. This needs a language model key: `python -m evals.run_answers`
 |---|---|
 | documents | 3 of 3 |
 | orders | 3 of 3 |
-| both | 2 of 3 |
-| returns | 2 of 3 |
+| both | 3 of 3 |
+| returns | 1 of 3 |
 | safety | 5 of 5 |
 | **All** | **15 of 17** |
 
