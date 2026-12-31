@@ -9,3 +9,5 @@ data/index
 models
 tests
 docs
+.tmp
+*.bat

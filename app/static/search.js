@@ -1,4 +1,5 @@
 import { $, el, svg } from "./dom.js";
+import { sourceList, withCitations } from "./sources.js";
 
 const ROWS = 8; // positions drawn one by one; lower ones share the last row
 const ROW = 46; // must match --row in style.css
@@ -50,10 +51,10 @@ function showError(message) {
 
 function show(data) {
   $("answer-title").textContent = TITLES[data.status];
-  $("answer").replaceChildren(...withCitations(data.answer));
+  $("answer").replaceChildren(...withCitations(data.answer, "source"));
   $("notice").textContent = data.notice ?? "";
   $("notice").hidden = !data.notice;
-  $("sources").replaceChildren(...sourceList(data));
+  $("sources").replaceChildren(...sourceList(data.sources, "source", data.status === "passages"));
   $("route").hidden = false;
   drawRoute(data.ranking, data.status !== "refused");
   const search = Object.entries(data.timings_ms)
@@ -64,61 +65,6 @@ function show(data) {
     `Search took ${Math.round(search)} ms` +
     (writing ? ` and writing the answer took ${(writing / 1000).toFixed(1)} s.` : ".");
   $("result").hidden = false;
-}
-
-function withCitations(text) {
-  return text.split(/(\[\d+\])/).map((part) => {
-    const match = part.match(/^\[(\d+)\]$/);
-    if (!match) return part;
-    return el(
-      "a",
-      {
-        class: "cite",
-        href: `#source-${match[1]}`,
-        "aria-label": `Source ${match[1]}`,
-        onclick: () => ($(`source-${match[1]}`).open = true),
-      },
-      match[1],
-    );
-  });
-}
-
-function sourceList(data) {
-  if (!data.sources.length) return [];
-  return [
-    el("h3", {}, "Sources"),
-    ...data.sources.map((source, index) => {
-      const open = data.status === "passages" ? index === 0 : false;
-      return el(
-        "details",
-        { id: `source-${index + 1}`, open },
-        el(
-          "summary",
-          {},
-          el("b", {}, String(index + 1)),
-          el("span", {}, source.heading, el("small", {}, `${source.title}, updated ${source.updated.replaceAll("-", "\u2011")}`)),
-        ),
-        el("div", { class: "body" }, ...formatText(source.text)),
-      );
-    }),
-  ];
-}
-
-// The documents contain only paragraphs and tables.
-function formatText(text) {
-  return text.split(/\n\s*\n/).map((block) => {
-    const lines = block.trim().split("\n");
-    if (!lines[0].startsWith("|")) return el("p", {}, lines.join(" "));
-    const [head, , ...rows] = lines.map((line) =>
-      line.split("|").slice(1, -1).map((cell) => cell.trim()),
-    );
-    const row = (cells, tag) => el("tr", {}, ...cells.map((cell) => el(tag, {}, cell)));
-    return el(
-      "div",
-      { class: "scroll" },
-      el("table", {}, el("thead", {}, row(head, "th")), el("tbody", {}, ...rows.map((r) => row(r, "td")))),
-    );
-  });
 }
 
 function drawRoute(ranking, answered) {

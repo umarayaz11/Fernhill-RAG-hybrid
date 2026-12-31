@@ -121,7 +121,7 @@ def main() -> None:
     args = parser.parse_args()
 
     settings = get_settings()
-    client = build_client(settings)
+    client = build_client(settings, max_wait=120)
     if client is None:
         sys.exit("Set LLM_API_KEY and LLM_MODEL first. See .env.example.")
     judge_model = os.environ.get("JUDGE_MODEL", settings.llm_model)
@@ -131,6 +131,7 @@ def main() -> None:
         judge_model,
         settings.llm_timeout_seconds,
         settings.llm_max_tokens,
+        max_wait=120,
     )
     retriever = build_retriever(settings)
     questions = load_questions("test", {c.section_id for c in retriever.chunks.values()})

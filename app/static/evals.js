@@ -139,13 +139,45 @@ function answerSection(data) {
   );
 }
 
+const TASKS = {
+  documents: "Answer from the documents",
+  orders: "Look up an order",
+  both: "Combine an order and a policy",
+  returns: "Offer a return only when allowed",
+  safety: "Protect orders and stay on topic",
+};
+
+function agentSection(data) {
+  if (!data) {
+    return section(
+      "Whole tasks",
+      "Not scored yet. Run python -m evals.run_agent with a language model key to test whether the assistant picks the right tools, follows the return rules and protects orders.",
+    );
+  }
+  const rows = Object.entries(TASKS).map(([type, name]) => {
+    const group = data.rows.filter((row) => row.type === type);
+    return [name, `${group.filter((row) => row.passed).length} of ${group.length}`];
+  });
+  const failed = data.rows.filter((row) => !row.passed);
+  return section(
+    "Whole tasks",
+    `The assistant with ${data.model}, on ${data.date}. A task passes only if every check passes.`,
+    table(["Task", "Passed"], rows),
+    el(
+      "ul",
+      { class: "misses" },
+      ...failed.map((row) => el("li", {}, row.messages.join(" / "), el("small", {}, row.problems.join("; ")))),
+    ),
+  );
+}
+
 try {
   const response = await fetch("/api/evals");
   if (!response.ok) throw new Error(response.statusText);
-  const { retrieval, answers } = await response.json();
+  const { retrieval, answers, agent } = await response.json();
   if (retrieval) {
     $("intro").textContent = `${retrieval.answerable} test questions with known answers, plus ${retrieval.refusal.unanswerable_refused[1]} that the documents cannot answer, run on ${retrieval.date.replaceAll("-", "\u2011")}. The questions and documents share one author, so treat these scores as a comparison of methods, not a promise for other data.`;
-    $("content").append(...searchSections(retrieval), answerSection(answers));
+    $("content").append(...searchSections(retrieval), answerSection(answers), agentSection(agent));
   } else {
     $("intro").textContent = "No results are saved yet. Run python -m evals.run_retrieval to create them.";
   }

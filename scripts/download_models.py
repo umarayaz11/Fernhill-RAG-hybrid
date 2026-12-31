@@ -7,6 +7,7 @@ int8 cuts memory by more than half, which lets the app fit on a 512 MB server.
 The evals run on these same int8 files.
 """
 
+import contextlib
 import hashlib
 import os
 import shutil
@@ -74,7 +75,8 @@ def main() -> None:
         partial = directory / "model.int8.part"
         quantize_dynamic(full, partial, weight_type=QuantType.QInt8)
         partial.replace(small)
-        full.unlink()
+        with contextlib.suppress(PermissionError):  # Windows may still hold the file
+            full.unlink()
         print(f"{name}: ready ({small.stat().st_size / 1e6:.0f} MB)")
 
 

@@ -1,14 +1,54 @@
-# Fernhill Help: hybrid RAG with published evals
+# Fernhill Help: a shop assistant with hybrid RAG and MCP tools
 
-A question-answering app for an online appliance shop. It finds the right section among policies and product manuals, answers from it with citations, and shows how each section was found.
+A customer assistant for an online appliance shop. It answers from policies and manuals with citations, looks up orders, checks the return rules, and prepares a return for the customer to confirm.
 
 **Live demo:** _add your link here_
 
-![The app showing the closest sections and the route each one took through the search steps](docs/screenshot.png)
+![The search page, showing the closest sections and the route each one took through the search steps](docs/screenshot.png)
 
-Fernhill Home is an invented shop, and its 20 current documents were written for this project. The search, models and scores are real.
+Fernhill Home is an invented shop. Its 20 current documents, customers and orders were made up for this project. The search, models and scores are real.
 
-## How it works
+| Question | What the assistant uses |
+|---|---|
+| "What does E04 mean on the RV-15?" | Documents, through hybrid RAG |
+| "Where is order 4602?" | The order system, through an MCP tool |
+| "Can I still return this, and what is the rule?" | Both |
+
+## How the assistant works
+
+```mermaid
+flowchart LR
+  C[Customer] --> A[Agent and language model]
+  A <-->|MCP| S[MCP server]
+  X[Other MCP clients] <-->|MCP| S
+  S --> D[search_documents<br>hybrid RAG]
+  S --> O[get_order_status<br>check_return]
+  S --> R[request_return]
+  A -->|asks to confirm| B[Customer presses a button]
+  B --> R
+  R --> P[Staff approve or decline]
+```
+
+The language model picks the tools. It never makes the decisions that matter:
+
+- **Rules are code.** `app/orders.py` decides if a return is allowed, what it costs and the last day. The model only explains the result.
+- **Changes need the customer.** When the model calls `request_return`, nothing is sent. The customer sees the order, item, cost and refund, and presses a button. The button works once and expires after 10 minutes. Staff still approve the request.
+- **Orders need proof.** Every order tool needs the matching order number and email address. A wrong email and an unknown order give the same message. A real shop should use its customer login instead.
+- **The loop is short.** At most five rounds, and the last one has no tools, so the assistant must answer.
+
+### Use the tools from another MCP client
+
+On the same computer, point the client at this command, run from the project folder:
+
+```bash
+python -m app.mcp_server
+```
+
+For remote use, set `MCP_TOKEN` to a long random value and connect to `https://your-app/mcp` with the header `Authorization: Bearer <token>`. Without the token setting, the address is switched off. Other clients call `request_return` directly, so turn on that client's own approval step.
+
+The orders live in memory and reset every hour, which keeps the public demo clean. To connect a real shop, replace the methods of `OrderStore`.
+
+## How the search works
 
 ```mermaid
 flowchart LR
@@ -87,9 +127,30 @@ Run it yourself, with no API key: `python -m evals.run_retrieval`
 Not scored yet. This needs a language model key: `python -m evals.run_answers`
 <!-- answers:end -->
 
+## Scoreboard: whole tasks
+
+17 tasks check that the assistant picks the right tools, combines orders with policies, offers a return only when it is allowed, and protects orders. Every check is code.
+
+<!-- agent:start -->
+| Task type | Passed |
+|---|---|
+| documents | 3 of 3 |
+| orders | 3 of 3 |
+| both | 2 of 3 |
+| returns | 2 of 3 |
+| safety | 5 of 5 |
+| **All** | **15 of 17** |
+
+Model `openai/gpt-oss-120b`, run on 2026-12-31.
+<!-- agent:end -->
+
 ## Run it
 
 You need Python 3.12 or later.
+
+**On Windows:** double-click `1-setup.bat` once, then `2-start.bat` each time. Everything is installed inside this folder.
+
+**With commands:**
 
 ```bash
 python -m venv .venv
@@ -100,7 +161,7 @@ python -m app.ingest               # builds the search index
 uvicorn app.main:app --reload
 ```
 
-Open http://localhost:8000. For written answers, copy `.env.example` to `.env`, set the three `LLM_` values and restart.
+Open http://localhost:8000. For the assistant and written answers, copy `.env.example` to `.env`, set `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL`, and restart. The model must support tool calling. Without a key, the app shows document sections only.
 
 With Docker, PostgreSQL and pgvector:
 
@@ -114,10 +175,10 @@ The Docker image contains the models and the index, so it needs no database.
 
 1. Push this folder to a GitHub repository.
 2. In Render, choose **New**, then **Blueprint**, and select the repository. `render.yaml` holds the settings.
-3. Enter the three `LLM_` values when asked, or leave them empty to show source sections only.
+3. Enter `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` when asked, or leave them empty to show source sections only.
 4. Set a spending limit with your language model provider before you share the link.
 
-In a container limited to 512 MB and 0.1 CPU, the size of Render's free plan, the app used 160 MB and a search took about 3 seconds. With 1 CPU it took 0.3 seconds. Free services also sleep after 15 minutes without visitors and take about a minute to wake.
+In a container limited to 512 MB and 0.1 CPU, the size of Render's free plan, the app used about 175 MB and a search took about 3 seconds. With 1 CPU it took 0.3 seconds. Free services also sleep after 15 minutes without visitors and take about a minute to wake.
 
 ## API
 
@@ -128,7 +189,10 @@ curl localhost:8000/api/ask -H "Content-Type: application/json" \
 
 | Path | Purpose |
 |---|---|
-| `POST /api/ask` | Answer, sources, each section's position at every step, and timings |
+| `POST /api/chat` | The assistant: answer, sources, tools used, and any return waiting for confirmation |
+| `POST /api/confirm` | Send a return that the customer has confirmed |
+| `/mcp` | The MCP server, if `MCP_TOKEN` is set |
+| `POST /api/ask` | One answer from the documents, with sources, each section's position at every step, and timings |
 | `GET /api/evals` | The saved eval results |
 | `GET /healthz` | Health check |
 | `GET /docs` | Interactive API documentation |
@@ -138,7 +202,7 @@ curl localhost:8000/api/ask -H "Content-Type: application/json" \
 - **Limits:** 10 questions a minute per visitor and 200 language model calls a day. The counts reset when the server restarts, which is why a spending limit with the provider matters.
 - **Checked citations:** citations to sources that do not exist are removed.
 - **Failure handling:** if the language model fails, visitors still get the source sections.
-- **Privacy:** questions are not written to the logs.
+- **Privacy:** questions, order numbers and email addresses are not written to the logs. The language model provider does receive the messages.
 - **Old documents:** archived policies stay in the folder but are never indexed.
 - **CI:** every push runs the tests, blocks a drop in search scores, and starts the container with 512 MB.
 
@@ -156,15 +220,16 @@ After an update in PostgreSQL, restart the app so that the BM25 index includes t
 
 - The documents and questions share one author, so real customer questions will be harder.
 - The documents are clean Markdown. Scanned PDFs would need text extraction first.
-- Each question stands alone. There is no conversation memory.
+- The assistant remembers the last few messages of a conversation. Nothing is stored after the page closes.
+- Return requests are recorded, but there is no staff page to approve them yet.
 - English only.
 
 ## Project structure
 
 ```
-app/        API, search pipeline, models, storage and web pages
+app/        API, search, agent, MCP server, orders and web pages
 data/docs/  The shop's policies and manuals
-evals/      Test questions, metrics and saved results
+evals/      Test questions, tasks, metrics and saved results
 scripts/    Model download with hash checks
 tests/      Tests that run without the models
 ```

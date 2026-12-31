@@ -1,7 +1,9 @@
 """Write an answer from the retrieved sections, with checked citations."""
 
 import re
+import time
 from dataclasses import dataclass
+from typing import Any
 
 import httpx
 
@@ -36,8 +38,18 @@ class Answer:
 class ChatClient:
     """A small client for any API in the OpenAI chat completions format."""
 
-    def __init__(self, base_url: str, api_key: str, model: str, timeout: float, max_tokens: int):
-        self.model, self.max_tokens = model, max_tokens
+    def __init__(
+        self,
+        base_url: str,
+        api_key: str,
+        model: str,
+        timeout: float,
+        max_tokens: int,
+        max_wait: float = 0,
+    ):
+        """max_wait: longest total wait, in seconds, when the provider asks to slow down.
+        The app uses 0 so that visitors never hang. The evals wait."""
+        self.model, self.max_tokens, self.max_wait = model, max_tokens, max_wait
         self.http = httpx.Client(
             base_url=base_url.rstrip("/") + "/",
             headers={"Authorization": f"Bearer {api_key}"},
@@ -45,20 +57,46 @@ class ChatClient:
             transport=httpx.HTTPTransport(retries=2),
         )
 
-    def complete(self, system: str, user: str) -> str:
-        messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    def chat(self, messages: list[dict], tools: list[dict] | None = None) -> dict[str, Any]:
+        """Send a conversation and return the model's message."""
         body = {"model": self.model, "messages": messages, "max_tokens": self.max_tokens}
+        if tools:
+            body["tools"] = tools
         try:
-            response = self.http.post("chat/completions", json=body)
+            response = self._post(body)
             response.raise_for_status()
-            text = response.json()["choices"][0]["message"]["content"]
+            message = response.json()["choices"][0]["message"]
+            if not isinstance(message, dict):
+                raise TypeError("message is not an object")
+            return message
         except httpx.HTTPStatusError as error:
             raise LLMError(
                 f"The language model returned HTTP {error.response.status_code}"
             ) from error
         except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as error:
             raise LLMError(f"The language model call failed: {type(error).__name__}") from error
-        if not text or not text.strip():
+
+    def _post(self, body: dict) -> httpx.Response:
+        waited = 0.0
+        while True:
+            response = self.http.post("chat/completions", json=body)
+            if response.status_code != 429:
+                return response
+            try:
+                pause = max(float(response.headers.get("retry-after", 10)), 1)
+            except ValueError:
+                pause = 10.0
+            if waited + pause > self.max_wait:
+                return response
+            time.sleep(pause)
+            waited += pause
+
+    def complete(self, system: str, user: str) -> str:
+        message = self.chat(
+            [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        )
+        text = message.get("content")
+        if not isinstance(text, str) or not text.strip():
             raise LLMError("The language model returned an empty reply")
         return text.strip()
 

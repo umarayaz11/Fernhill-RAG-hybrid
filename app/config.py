@@ -35,13 +35,19 @@ class Settings(BaseSettings):
     llm_api_key: SecretStr = SecretStr("")
     llm_model: str = ""
     llm_timeout_seconds: float = 30.0
-    llm_max_tokens: int = 500
+    # Reasoning models spend part of this before they write, so do not set it too low
+    llm_max_tokens: int = 1500
 
     # Public demo limits
     rate_limit_per_minute: int = 10
     llm_daily_limit: int = 200
     # Turn on only behind a proxy that sets X-Forwarded-For, such as Render
     trust_proxy: bool = False
+
+    # Lets remote MCP clients use /mcp with this token. Empty turns /mcp off.
+    mcp_token: SecretStr = SecretStr("")
+    # The invented orders go back to their first state after this long
+    demo_reset_seconds: float = 3600
 
     onnx_threads: int = 1
 

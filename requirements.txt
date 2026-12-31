@@ -5,6 +5,7 @@ numpy==2.6.0
 onnxruntime==1.32.0
 tokenizers==0.23.3
 httpx==0.29.0
+mcp==2.4.1
 psycopg[binary,pool]==3.3.11
 pgvector==0.5.1
 PyYAML==6.0.5

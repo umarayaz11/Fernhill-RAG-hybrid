@@ -3,53 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fernhill Help: answers from the shop's own documents</title>
-  <meta name="description" content="A hybrid RAG demo: BM25 and embeddings, merged and reranked, with cited answers and published evals.">
+  <title>Fernhill Help: ask about an order or an appliance</title>
+  <meta name="description" content="A shop assistant demo: hybrid RAG for documents, MCP tools for orders, and published evals.">
   <link rel="icon" href="/static/icon.svg">
   <link rel="stylesheet" href="/static/style.css">
-  <script type="module" src="/static/ask.js"></script>
+  <script type="module" src="/static/chat.js"></script>
 </head>
 <body>
   <header class="band">
     <div class="wrap">
       <nav class="site-nav" aria-label="Main">
         <a class="name" href="/"><img src="/static/icon.svg" alt="">Fernhill Help</a>
-        <a href="/" aria-current="page">Ask</a>
+        <a href="/" aria-current="page">Assistant</a>
+        <a href="/search">Search</a>
         <a href="/evals">Scoreboard</a>
         <a href="/docs">API</a>
       </nav>
-      <div class="ask">
-        <h1>Ask about an order or an appliance</h1>
-        <p class="about">Fernhill Home is an invented shop. Its policies and manuals were written for this demo, and every answer comes from them.</p>
-        <form id="form">
-          <input id="question" name="question" aria-label="Your question" placeholder="What does E04 mean on the ES-700?" minlength="3" maxlength="300" required autocomplete="off">
-          <button type="submit" id="submit">Ask</button>
-        </form>
-        <div class="examples" id="examples" aria-label="Example questions">
-          <button type="button">What does E04 mean on the RV-15?</button>
-          <button type="button">The robot refuses to go onto my black rug</button>
-          <button type="button">How much is a new HF-200 filter?</button>
-          <button type="button">Do you sell gas barbecues?</button>
-        </div>
-      </div>
     </div>
   </header>
-
-  <main class="wrap" id="main" aria-live="polite">
-    <div class="result" id="result" hidden>
-      <section>
-        <h2 id="answer-title"></h2>
-        <p class="answer" id="answer"></p>
-        <p class="notice" id="notice" hidden></p>
-        <div class="sources" id="sources"></div>
-      </section>
-      <section class="route" id="route">
-        <h2>How these sections were found</h2>
-        <p>Each line is one section of a document. The numbers show its position at each step. Blue sections are the ones listed as sources.</p>
-        <div class="route-grid" id="route-grid"></div>
-        <p class="timing" id="timing"></p>
-      </section>
-    </div>
+  <main class="wrap assistant">
+    <section>
+      <h1>Ask about an order or an appliance</h1>
+      <p class="about">Fernhill Home is an invented shop, so its orders, customers and documents are made up. Please don't type real personal details.</p>
+      <div class="log" id="log" role="log" aria-label="Conversation"></div>
+      <form class="composer" id="form">
+        <textarea id="message" rows="1" aria-label="Your message" placeholder="Can I still return order 4521?" maxlength="1000" required></textarea>
+        <button type="submit" id="send">Send</button>
+      </form>
+    </section>
+    <aside class="samples" id="samples">
+      <h2>Try one of these</h2>
+      <p>The first four use sample orders.</p>
+      <ul>
+        <li><button type="button">Where is order 4602? My email is omar.haddad@example.com</button></li>
+        <li><button type="button">I changed my mind about the vacuum in order 4521. Please return it. My email is maya.chen@example.com</button></li>
+        <li><button type="button">Can I still return the kettle from order 4388, and what is the rule? maya.chen@example.com</button></li>
+        <li><button type="button">Has my refund for order 4310 been sent? lena.fischer@example.com</button></li>
+        <li><button type="button">What does E04 mean on the RV-15?</button></li>
+      </ul>
+    </aside>
   </main>
 </body>
 </html>

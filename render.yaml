@@ -10,6 +10,8 @@ services:
         value: "true"
       - key: LLM_DAILY_LIMIT
         value: "200"
+      - key: LLM_MAX_TOKENS
+        value: "1500"
       # Render asks for these three during setup, so they never enter the repository.
       - key: LLM_BASE_URL
         sync: false

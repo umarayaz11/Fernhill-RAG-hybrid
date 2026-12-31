@@ -106,11 +106,15 @@ def test_invalid_questions_are_rejected(make_client, question):
 
 def test_pages_and_missing_results(make_client):
     with make_client() as client:
-        for path in ("/", "/evals"):
+        for path in ("/", "/search", "/evals"):
             response = client.get(path)
             assert response.status_code == 200
             assert "default-src 'self'" in response.headers["content-security-policy"]
-        assert client.get("/api/evals").json() == {"retrieval": None, "answers": None}
+        assert client.get("/api/evals").json() == {
+            "retrieval": None,
+            "answers": None,
+            "agent": None,
+        }
 
 
 def test_question_is_not_logged(make_client, caplog):
@@ -171,3 +175,20 @@ def test_chat_client_errors_do_not_leak_the_key(response):
     with pytest.raises(LLMError) as caught:
         chat_client(lambda request: response).complete("s", "u")
     assert "secret" not in str(caught.value)
+
+
+def test_chat_client_waits_only_when_allowed(monkeypatch):
+    pauses = []
+    monkeypatch.setattr("app.answer.time.sleep", pauses.append)
+    busy = httpx.Response(429, headers={"Retry-After": "3"})
+    done = httpx.Response(200, json={"choices": [{"message": {"content": "Hi"}}]})
+
+    replies = iter([busy, done])
+    patient = chat_client(lambda request: next(replies))
+    patient.max_wait = 10
+    assert patient.complete("s", "u") == "Hi"
+    assert pauses == [3]
+
+    with pytest.raises(LLMError, match="429"):
+        chat_client(lambda request: busy).complete("s", "u")
+    assert pauses == [3]

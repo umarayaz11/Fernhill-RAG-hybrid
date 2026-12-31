@@ -1,9 +1,12 @@
 import pytest
 
+from app.agent import Reply, Step
 from app.answer import Answer
 from app.chunking import load_chunks
 from app.config import ROOT
+from app.orders import OrderStore
 from evals.common import Question, load_questions, ndcg_at, recall_at, reciprocal_rank
+from evals.run_agent import check, date_styles, fill_facts, load_tasks
 from evals.run_answers import contains_facts, parse_verdict, score, summarise
 
 
@@ -64,3 +67,26 @@ def test_refusing_an_answerable_question_counts_as_wrong():
     assert summary["accuracy"]["score"] == 0.5
     assert summary["truthfulness"] == {"score": 1.0, "of": 1, "interval": (1.0, 1.0)}
     assert summary["refusals"]["score"] == 1.0
+
+
+def test_agent_tasks_are_valid_and_checks_work():
+    orders = OrderStore()
+    tasks = load_tasks()
+    assert len({t["id"] for t in tasks}) == len(tasks)
+    tools = {"search_documents", "get_order_status", "check_return", "request_return"}
+    for task in tasks:
+        assert {name for need in task["tools"] for name in need.split("|")} <= tools
+        fill_facts(task.get("facts", []), orders)
+
+    task = {"tools": ["check_return|get_order_status"], "never": ["Maya"]}
+    step = Step("check_return", "", True)
+    assert (
+        check(task, [Reply("Until 5\u202fJuly.", steps=[step])], (date_styles("5 July 2026"),))
+        == []
+    )
+    assert len(check(task, [Reply("Hi Maya", action={"id": "x"})], ("$5",))) == 4
+
+
+def test_date_styles():
+    styles = date_styles("5 July 2026").split("|")
+    assert "July 5" in styles and "2026-07-05" in styles

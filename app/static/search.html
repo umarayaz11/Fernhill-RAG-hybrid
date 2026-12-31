@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search | Fernhill Help</title>
+  <meta name="description" content="A hybrid RAG demo: BM25 and embeddings, merged and reranked, with cited answers and published evals.">
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/search.js"></script>
+</head>
+<body>
+  <header class="band">
+    <div class="wrap">
+      <nav class="site-nav" aria-label="Main">
+        <a class="name" href="/"><img src="/static/icon.svg" alt="">Fernhill Help</a>
+        <a href="/">Assistant</a>
+        <a href="/search" aria-current="page">Search</a>
+        <a href="/evals">Scoreboard</a>
+        <a href="/docs">API</a>
+      </nav>
+      <div class="ask">
+        <h1>See how the search works</h1>
+        <p class="about">Ask about a policy or an appliance. You get one answer from the documents, and the route each section took to get there.</p>
+        <form id="form">
+          <input id="question" name="question" aria-label="Your question" placeholder="What does E04 mean on the ES-700?" minlength="3" maxlength="300" required autocomplete="off">
+          <button type="submit" id="submit">Ask</button>
+        </form>
+        <div class="examples" id="examples" aria-label="Example questions">
+          <button type="button">What does E04 mean on the RV-15?</button>
+          <button type="button">The robot refuses to go onto my black rug</button>
+          <button type="button">How much is a new HF-200 filter?</button>
+          <button type="button">Do you sell gas barbecues?</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main" aria-live="polite">
+    <div class="result" id="result" hidden>
+      <section>
+        <h2 id="answer-title"></h2>
+        <p class="answer" id="answer"></p>
+        <p class="notice" id="notice" hidden></p>
+        <div class="sources" id="sources"></div>
+      </section>
+      <section class="route" id="route">
+        <h2>How these sections were found</h2>
+        <p>Each line is one section of a document. The numbers show its position at each step. Blue sections are the ones listed as sources.</p>
+        <div class="route-grid" id="route-grid"></div>
+        <p class="timing" id="timing"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
